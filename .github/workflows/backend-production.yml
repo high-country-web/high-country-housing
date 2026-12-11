@@ -1,15 +1,15 @@
 name: Backend production image
 
 on:
-  pull_request:
-    paths:
-      - "backend/**"
-      - ".github/workflows/backend-production.yml"
-  push:
-    branches: [main]
-    paths:
-      - "backend/**"
-      - ".github/workflows/backend-production.yml"
+  # pull_request:
+  #   paths:
+  #     - "backend/**"
+  #     - ".github/workflows/backend-production.yml"
+  # push:
+  #   branches: [main]
+  #   paths:
+  #     - "backend/**"
+  #     - ".github/workflows/backend-production.yml"
   workflow_dispatch:
 
 permissions:
