@@ -137,7 +137,7 @@ export default function WelcomeGuide({ replay = false }: { replay?: boolean }) {
                     Make yourself at home
                   </Text>
                   <Dialog.Title fontSize="2xl" color="var(--site-heading)">
-                    Welcome to Mountaineer Housing Hub
+                    Welcome to High Country Housing
                   </Dialog.Title>
                   <Dialog.Description color="var(--site-muted)">
                     A quick guide to your public profile, privacy, and what to

@@ -3,7 +3,7 @@ export default function ErrorScreen({ statusCode }: { statusCode?: number }) {
     <main className="error-screen">
       <section className="error-screen-card" aria-labelledby="error-title">
         <a className="error-screen-brand" href="/">
-          Mountaineer Housing Hub
+          High Country Housing
         </a>
         <div className="error-screen-icon" aria-hidden="true">
           !

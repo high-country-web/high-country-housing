@@ -27,7 +27,7 @@ export function LegalLayout({
           px={{ base: 4, md: 6 }}
         >
           <Text color="var(--site-accent-fg)" fontWeight="bold" mb={2}>
-            Mountaineer Housing Hub · Legal
+            High Country Housing · Legal
           </Text>
           <Heading
             as="h1"

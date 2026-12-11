@@ -40,6 +40,6 @@
 		"binding": "IMAGES"
 	},
 	"vars": {
-		"NEXT_PUBLIC_API_URL": "https://api-mtn-housing-hub.theteacup.dev"
+		"NEXT_PUBLIC_API_URL": "https://api.hchousing.com"
 	}
 }

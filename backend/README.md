@@ -1,4 +1,4 @@
-# Mountaineer Housing Hub - Backend
+# High Country Housing - Backend
 
 The backend uses TypeScript, Express, MySQL (`mysql2`), and Better Auth.
 Redis and object storage are configured separately for the application.
@@ -98,8 +98,8 @@ sets Better Auth's state cookie before redirecting to Google's account chooser.
 Keep `BETTER_AUTH_URL` on the same public API origin used by
 `NEXT_PUBLIC_API_URL` so the callback receives that cookie. Host both services
 on the same site so session requests work with the default `SameSite=Lax` cookies.
-For production, use `https://mountaineer-housing-hub.theteacup.dev` as
-`FRONTEND_URL` and `https://api-mtn-housing-hub.theteacup.dev` as
+For production, use `https://hchousing.com` as
+`FRONTEND_URL` and `https://api.hchousing.com` as
 `BETTER_AUTH_URL` and `NEXT_PUBLIC_API_URL`. Configure the frontend custom domain
 in Cloudflare and add its HTTPS origin to the Google OAuth client's authorized
 JavaScript origins. The Google callback remains on the API domain.

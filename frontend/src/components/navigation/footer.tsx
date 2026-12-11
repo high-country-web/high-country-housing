@@ -51,9 +51,9 @@ export default function Footer() {
           <Box>
             <NextLink href="/" style={{ textDecoration: "none" }}>
               <Text fontSize="xl" fontWeight="bold">
-                Mountaineer{" "}
+                High Country{" "}
                 <Text as="span" color="#ffc72c">
-                  Housing Hub
+                  Housing
                 </Text>
               </Text>
             </NextLink>
@@ -124,7 +124,7 @@ export default function Footer() {
           textAlign="center"
         >
           <Text>
-            © 2026 Mountaineer Housing Hub · App State CIS 4850 Project Team
+            © 2026 High Country Housing · App State CIS 4850 Project Team
           </Text>
           <Flex as="nav" aria-label="Legal" gap={5}>
             <NextLink href="/legal/privacy">

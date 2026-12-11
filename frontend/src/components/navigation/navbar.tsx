@@ -58,9 +58,9 @@ export default function NavBar() {
               textAlign={{ base: "left", md: "center" }}
               whiteSpace={{ base: "normal", sm: "nowrap" }}
             >
-              Mountaineer{" "}
+              High Country{" "}
               <Text as="span" color="#ffc72c">
-                Housing Hub
+                Housing
               </Text>
             </Text>
           </NextLink>

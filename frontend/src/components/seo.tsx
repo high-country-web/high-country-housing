@@ -14,7 +14,7 @@ type SEOProps = {
 };
 
 const defaultSEO = {
-  title: "Mountaineer Housing Hub",
+  title: "High Country Housing",
   description:
     "Find off-campus housing in Boone, NC. Compare student apartments, rental agencies, floor plans, pricing, and reviews from students near Appalachian State University.",
   image: "/assets/background.jpeg",
@@ -64,20 +64,17 @@ export default function SEO({
 
       <meta name="keywords" content={keywords?.join(", ")} />
 
-      <meta name="author" content="Mountaineer Housing Hub" />
+      <meta name="author" content="High Country Housing" />
 
       <meta name="theme-color" content="#111827" />
 
-      <meta name="application-name" content="Mountaineer Housing Hub" />
+      <meta name="application-name" content="High Country Housing" />
 
-      <meta
-        name="apple-mobile-web-app-title"
-        content="Mountaineer Housing Hub"
-      />
+      <meta name="apple-mobile-web-app-title" content="High Country Housing" />
 
       <meta property="og:type" content="website" />
 
-      <meta property="og:site_name" content="Mountaineer Housing Hub" />
+      <meta property="og:site_name" content="High Country Housing" />
 
       <meta property="og:locale" content="en_US" />
 

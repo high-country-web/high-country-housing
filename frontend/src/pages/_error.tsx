@@ -6,7 +6,7 @@ export default function ErrorPage({ statusCode }: { statusCode?: number }) {
   return (
     <>
       <Head>
-        <title>Something went wrong | Mountaineer Housing Hub</title>
+        <title>Something went wrong | High Country Housing</title>
         <meta name="robots" content="noindex" />
       </Head>
       <ErrorScreen statusCode={statusCode} />

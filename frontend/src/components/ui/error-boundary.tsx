@@ -12,7 +12,7 @@ export default class ErrorBoundary extends Component<
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error("Mountaineer Housing Hub encountered an error", error, info);
+    console.error("High Country Housing encountered an error", error, info);
   }
 
   render() {

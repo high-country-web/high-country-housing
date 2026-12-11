@@ -7,10 +7,10 @@ import { Text } from "@chakra-ui/react";
 
 export default function PrivacyPolicy() {
   return (
-    <LegalLayout title="Privacy Policy" lastUpdated="November 9, 2026">
+    <LegalLayout title="Privacy Policy" lastUpdated="December 10, 2026">
       <LegalSection title="1. About this policy">
         <Text>
-          Mountaineer Housing Hub is a student housing information project
+          High Country Housing is a student housing information project
           maintained by the App State CIS 4850 Project Team. This policy
           explains how the site handles personal information when you browse
           listings, sign in, or use available submission features.

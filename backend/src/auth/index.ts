@@ -17,7 +17,7 @@ export async function isExternalAccount(userId: string) {
 const authPolicy = createAuthPolicy(isExternalAccount);
 
 export const auth = betterAuth({
-  appName: "Mountaineer Housing Hub",
+  appName: "High Country Housing",
 
   ...authPolicy,
 

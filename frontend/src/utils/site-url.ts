@@ -1,6 +1,5 @@
 export const SITE_URL = new URL(
-  process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://mountaineer-housing-hub.theteacup.dev",
+  process.env.NEXT_PUBLIC_SITE_URL || "https://hchousing.com",
 ).origin;
 
 export function siteUrl(path: string) {

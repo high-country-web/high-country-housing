@@ -7,10 +7,10 @@ import { Text } from "@chakra-ui/react";
 
 export default function TermsOfUse() {
   return (
-    <LegalLayout title="Terms of Use" lastUpdated="November 9, 2026">
-      <LegalSection title="1. Using Mountaineer Housing Hub">
+    <LegalLayout title="Terms of Use" lastUpdated="December 10, 2026">
+      <LegalSection title="1. Using High Country Housing">
         <Text>
-          These terms govern use of Mountaineer Housing Hub, a student project
+          These terms govern use of High Country Housing, a student project
           maintained by the App State CIS 4850 Project Team. By using the
           service, you agree to these terms. If you do not agree, stop using the
           service. The site provides housing information and student

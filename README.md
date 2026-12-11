@@ -1,4 +1,24 @@
-# Mountaineer Housing Hub
+# High Country Housing
+
+The production domain is `https://hchousing.com`, with the API at
+`https://api.hchousing.com`. Before launching the new domains:
+
+1. Register the domain and configure DNS and HTTPS for both hosts. Attach
+   `hchousing.com` to the existing frontend worker and route `api.hchousing.com`
+   to the backend.
+2. Build the frontend with `NEXT_PUBLIC_SITE_URL=https://hchousing.com` and
+   `NEXT_PUBLIC_API_URL=https://api.hchousing.com`.
+3. Set the backend's `FRONTEND_URL=https://hchousing.com` and
+   `BETTER_AUTH_URL=https://api.hchousing.com`.
+4. Update the Google OAuth consent screen name to High Country Housing, add
+   `https://hchousing.com` as an authorized JavaScript origin, and register
+   `https://api.hchousing.com/auth/callback/google` as an authorized redirect URI.
+5. Deploy both services, verify sign-in on the new domain, then redirect the old
+   frontend domain to `https://hchousing.com`, preserving paths and query strings.
+
+Existing infrastructure identifiers (worker, storage buckets, database, and
+container image names) stay unchanged. Domain registration, DNS, OAuth settings,
+and live deployment are separate from these repository changes.
 
 Staff user management supports User, Property Manager, and Staff roles, including
 promotion and demotion, account suspension, individual property grants, and
@@ -75,7 +95,7 @@ additional hour while revalidating).
 
 Set `NEXT_PUBLIC_SITE_URL` before building the frontend when using a different
 domain. It controls sitemap URLs, canonical links, and Open Graph page URLs;
-the default is `https://mountaineer-housing-hub.theteacup.dev`.
+the default is `https://hchousing.com`.
 Deploy the backend and frontend together so the random listing option and
 sitemap catalog endpoint are available.
 

@@ -135,7 +135,7 @@ export default function AuthLogin() {
                   letterSpacing="0.1em"
                   mb={2}
                 >
-                  MOUNTAINEER HOUSING HUB
+                  HIGH COUNTRY HOUSING
                 </Text>
                 <Heading as="h1" size="2xl" color="var(--site-heading)" mb={3}>
                   Welcome to the Hub

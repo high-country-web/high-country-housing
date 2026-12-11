@@ -1,5 +1,5 @@
 const LOCAL_API_URL = "http://localhost:3001";
-const PRODUCTION_API_URL = "https://api-mtn-housing-hub.theteacup.dev";
+const PRODUCTION_API_URL = "https://api.hchousing.com";
 
 function isLoopbackUrl(value: string): boolean {
   try {

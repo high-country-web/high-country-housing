@@ -1,4 +1,4 @@
-# # Mountaineer Housing Hub - Frontend
+# High Country Housing - Frontend
 
 You will need a file named `.dev.vars` with the following information:
 
@@ -20,9 +20,9 @@ Only verified App State Google accounts are accepted. See `backend/README.md`
 for Google OAuth client setup.
 
 The navigation lets the backend set its OAuth state cookie in a first-party
-context. Deploy the frontend at `https://mountaineer-housing-hub.theteacup.dev`
+context. Deploy the frontend at `https://hchousing.com`
 and set the backend's `FRONTEND_URL` to that origin. The existing API at
-`https://api-mtn-housing-hub.theteacup.dev` then shares the same site, allowing
+`https://api.hchousing.com` shares the same site, allowing
 session cookies on API requests. Use the custom domain to sign in instead of
 the `workers.dev` URL.
 
