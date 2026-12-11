@@ -16,9 +16,21 @@ The production domain is `https://hchousing.com`, with the API at
 5. Deploy both services, verify sign-in on the new domain, then redirect the old
    frontend domain to `https://hchousing.com`, preserving paths and query strings.
 
-Existing infrastructure identifiers (worker, storage buckets, database, and
-container image names) stay unchanged. Domain registration, DNS, OAuth settings,
-and live deployment are separate from these repository changes.
+The npm packages are `high-country-housing` (frontend) and
+`high-country-housing-backend` (backend). Existing worker, storage bucket, and
+database identifiers retain their legacy names so deployments continue using
+the same resources. Avatar seeds, saved map preference keys, and proxy header
+names also remain stable for compatibility.
+
+The backend image name follows the GitHub repository name. For
+`high-country-web/high-country-housing`, new workflow runs publish
+`ghcr.io/high-country-web/high-country-housing-backend`. Update the image
+reference in Coolify or `BACKEND_IMAGE` when deploying a release from the renamed
+repository; existing images are not renamed automatically. See
+[backend deployment](backend/DEPLOYMENT.md).
+
+Domain registration, DNS, OAuth settings, and live deployment are separate from
+these repository changes.
 
 Staff user management supports User, Property Manager, and Staff roles, including
 promotion and demotion, account suspension, individual property grants, and

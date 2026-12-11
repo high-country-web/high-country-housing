@@ -1,6 +1,6 @@
 {
-  "name": "mountaineer-housing-hub",
-  "version": "0.1.6",
+  "name": "high-country-housing",
+  "version": "0.2.1",
   "scripts": {
     "build": "next build",
     "dev": "next dev",

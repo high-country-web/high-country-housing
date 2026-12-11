@@ -3,10 +3,18 @@
 ## Deploy the GHCR image in Coolify
 
 The **Backend production image** workflow builds the Node 24 image on GitHub's
-Linux runner. Pull requests validate the Docker build. Successful builds on
-`main` publish Linux amd64 images to
-`ghcr.io/theteacup/mountaineer-housing-hub-backend` with `latest` and
-`sha-<commit>` tags. The workflow summary includes the immutable image digest.
+Linux runner. Run it manually with **Run workflow** on `main`; automatic push
+and pull request triggers are currently disabled. Successful builds on `main`
+publish Linux amd64 images to
+`ghcr.io/high-country-web/high-country-housing-backend` with `latest` and
+`sha-<commit>` tags. The workflow derives this path from the lowercase GitHub
+repository name, so a repository rename changes the image path for future
+builds. The workflow summary includes the immutable image digest.
+
+When moving from a previous repository name, update the Coolify image reference
+or Compose `BACKEND_IMAGE` to the new release reference after the first
+successful publish. Existing GHCR packages and deployed images keep their old
+names. Preserve the previous release reference for rollback.
 
 1. Create a **Docker Image** application in Coolify. Use the GHCR image and the
    `latest` tag for automatic redeploys, or select a release by tag or digest.
