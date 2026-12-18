@@ -124,7 +124,7 @@ export default function Footer() {
           textAlign="center"
         >
           <Text>
-            © 2026 High Country Housing · App State CIS 4850 Project Team
+            © 2026 High Country Housing
           </Text>
           <Flex as="nav" aria-label="Legal" gap={5}>
             <NextLink href="/legal/privacy">

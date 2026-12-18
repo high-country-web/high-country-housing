@@ -31,10 +31,9 @@ export function externalAccountInput(body: Record<string, unknown>) {
     !name ||
     name.length > 255 ||
     !validator.isEmail(email) ||
-    email.length > 255 ||
-    /@appstate\.edu$/i.test(email)
+    email.length > 255
   )
-    throw new Error("Enter a name and a valid non-App State email address.");
+    throw new Error("Enter a name and a valid email address.");
   return { email, name };
 }
 

@@ -1,5 +1,7 @@
 # High Country Housing
 
+High Country Housing grew out of the App State CIS 4850 team project.
+
 The production domain is `https://hchousing.com`, with the API at
 `https://api.hchousing.com`. Before launching the new domains:
 
@@ -36,11 +38,11 @@ Staff user management supports User, Property Manager, and Staff roles, includin
 promotion and demotion, account suspension, individual property grants, and
 agency-wide property grants. Property Manager accounts cannot submit resident
 reviews.
-Create non-App State accounts at `/staff/users/new`, privately share the returned
+Create external accounts at `/staff/users/new`, privately share the returned
 24-hour, single-use password setup link, and assign access from the user editor.
 Account owners choose their own passwords. Staff can issue replacement links for
-password resets. Public email signup remains disabled; student Google sign-in
-still requires a verified App State email address. Suspensions and credential
+password resets. Anyone can register with a username, email and password or
+sign in with a verified Google account from any domain. Suspensions and credential
 resets revoke active sessions. Account email addresses remain read-only.
 
 Agency grants apply dynamically to properties whose current `agency_id` matches

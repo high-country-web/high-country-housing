@@ -16,7 +16,7 @@ Confirm the source has users, properties and auth_accounts and the target has NO
 ```bash
 set -eo pipefail
 umask 077
-DUMP="$HOME/mhh-$(date +%Y%m%d-%H%M%S).sql.gz"
+DUMP="$HOME/hchousing-$(date +%Y%m%d-%H%M%S).sql.gz"
 docker exec "$OLD" sh -ec 'export MYSQL_PWD="${MYSQL_ROOT_PASSWORD:?}"; exec mysqldump -uroot --single-transaction --quick --no-tablespaces --set-gtid-purged=OFF --skip-add-drop-table "${MYSQL_DATABASE:?}"' | gzip > "$DUMP"
 gzip -t "$DUMP"
 echo "$DUMP"

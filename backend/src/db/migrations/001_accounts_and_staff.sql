@@ -26,4 +26,4 @@ CREATE TABLE apartment_submissions (
 
 -- After your first Google sign-in, run separately with your actual email:
 -- UPDATE users SET role = 'staff'
--- WHERE email = 'YOUR_EMAIL@appstate.edu' AND email_verified = 1 AND status = 'active';
+-- WHERE email = 'you@example.com' AND email_verified = 1 AND status = 'active';

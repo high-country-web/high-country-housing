@@ -81,7 +81,7 @@ export default function NewExternalUser() {
             >
               <Stack gap={5}>
                 <Text>
-                  External accounts can sign in with any non-App State email
+                  External accounts can sign in with their email
                   address and a password they choose. They start as Property
                   Managers and receive access only to agencies or individual
                   properties assigned by staff. Staff can change their role

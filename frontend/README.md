@@ -10,13 +10,15 @@ Copy `.env.example` to `.env.local` with:
 
 ```
 NEXT_PUBLIC_API_URL=http://localhost:3001
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
 Start the backend on port 3001 as well. Google sign-in navigates to
 `http://localhost:3001/auth/google/start`, shows Google's account chooser, returns through the backend Google
 callback, and redirects to the frontend home page. Sessions use HTTP-only cookies;
 the frontend includes credentials when checking the session and signing out.
-Only verified App State Google accounts are accepted. See `backend/README.md`
+Users can sign in with any verified Google account or register with a username,
+email address and password. See `backend/README.md`
 for Google OAuth client setup.
 
 The navigation lets the backend set its OAuth state cookie in a first-party
@@ -67,3 +69,8 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+
+## Cloudflare deployment
+
+Use the high-country-housing Worker and create the high-country-housing-opennext-cache
+R2 bucket before deploying. The cache is independent of the backend photo bucket.

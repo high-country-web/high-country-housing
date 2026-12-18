@@ -5,7 +5,7 @@ export const db = mysql.createPool({
   host: config.MYSQL.HOST || "localhost",
   user: config.MYSQL.USERNAME || "user",
   password: config.MYSQL.PASSWORD || "password",
-  database: config.MYSQL.DBNAME || "mountaineer_housing_hub",
+  database: config.MYSQL.DBNAME,
   port: Number(config.MYSQL.PORT) || 3306,
   waitForConnections: true,
   connectionLimit: 10,

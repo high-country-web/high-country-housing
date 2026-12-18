@@ -163,7 +163,7 @@ export default function StaffHome() {
           ) : (
             <>
               <Text color="var(--site-muted)" mb={7}>
-                Choose a section to manage the housing hub.
+                Choose a section to manage High Country Housing.
               </Text>
               {countError && (
                 <Flex align="center" gap={3} mb={5}>

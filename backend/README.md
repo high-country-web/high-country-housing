@@ -54,11 +54,10 @@ the normal application user cannot create databases, set `DB_SETUP_USERNAME`
 and `DB_SETUP_PASSWORD` locally to a temporary administrator account; these
 values must never be committed.
 
-Sign-in is Google OAuth only, restricted to verified `@appstate.edu` addresses.
-The Google provider requires the `appstate.edu` hosted-domain claim, and the
-server validates the exact email domain for new users, account linking, and
-returning sign-ins. Email/password authentication is explicitly disabled.
-Google supplies email verification; no separate verification email is sent.
+Users can sign in with a verified Google account from any domain or register
+with a username, email address and password. Password sign-in accepts either
+the username or email address. Registration does not verify email ownership.
+Existing installations need migration 018 before enabling username sign-in.
 
 Keep the `verification` table: Better Auth's current database-backed OAuth flow
 stores temporary state/PKCE information there, and the configured `oneTimeToken`
@@ -75,7 +74,7 @@ http://localhost:3001/auth/callback/google
 ```
 
 Use `http://localhost:3000` as the authorized JavaScript origin. Configure the OAuth
-consent screen and, if the app is in testing, add the App State accounts that will
+consent screen and, if the app is in testing, add the Google accounts that will
 test sign-in. Put the client credentials in the backend's local `.env`:
 
 ```dotenv
@@ -89,7 +88,7 @@ PORT=3001
 Also supply the existing database, Redis, object storage, and Better Auth secret
 settings from `example.env`. Start the backend with `npm run dev`, then start the
 frontend on port 3000. Use the same `localhost` hostname for both services.
-Visit `/auth/login` and sign in with a verified `@appstate.edu` Google account.
+Visit `/auth/login` and sign in with a verified Google account.
 Successful sign-in returns to the home page and shows **Sign out** in navigation.
 The Google callback is handled by the backend; it is not a frontend page.
 
@@ -185,7 +184,7 @@ reviews; staff can promote or demote accounts among all three roles.
 Alternatively, from the backend directory run `npm run db:accounts`. This checks
 for each addition before applying it and preserves existing tables. Do not run
 `db:setup` on a populated database. To grant staff access from the terminal, use
-`npm run staff:grant -- YOUR_EMAIL@appstate.edu`.
+`npm run staff:grant -- you@example.com`.
 
 Favorites and reviews reference real database property IDs. If your database is
 empty but the site still shows its three demo listings, optionally run
@@ -283,9 +282,9 @@ mysql -h localhost -P 3306 -u YOUR_MYSQL_USER -p
 Then run:
 
 ```sql
-CREATE DATABASE mountaineer_housing_hub
+CREATE DATABASE high_country_housing
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE mountaineer_housing_hub;
+USE high_country_housing;
 SOURCE src/db/schemas/init.sql;
 SHOW TABLES;
 ```
