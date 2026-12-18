@@ -1,5 +1,5 @@
 import { betterAuth } from "better-auth";
-import { bearer } from "better-auth/plugins";
+import { bearer, username } from "better-auth/plugins";
 import { oneTimeToken } from "better-auth/plugins/one-time-token";
 import { db } from "../db/connections.js";
 import { createAuthPolicy } from "./policy.js";
@@ -31,6 +31,7 @@ export const auth = betterAuth({
 
   plugins: [
     bearer(),
+    username(),
 
     oneTimeToken({
       expiresIn: 3,
@@ -44,7 +45,6 @@ export const auth = betterAuth({
   socialProviders: {
     google: {
       prompt: "select_account",
-      hd: "appstate.edu",
       clientId: config.GOOGLE_CLIENT_ID,
       clientSecret: config.GOOGLE_CLIENT_SECRET,
       mapProfileToUser: () => ({ image: undefined }),

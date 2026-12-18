@@ -55,7 +55,7 @@ export default function FavoriteButton({
           if (!session) {
             notifyInfo(
               "Sign in to save properties",
-              "Use the account menu to sign in with your App State account and save your favorites.",
+              "Use the account menu to sign in with your High Country Housing account and save your favorites.",
             );
             return;
           }

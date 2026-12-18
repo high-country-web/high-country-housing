@@ -10,8 +10,7 @@ export default function PrivacyPolicy() {
     <LegalLayout title="Privacy Policy" lastUpdated="December 10, 2026">
       <LegalSection title="1. About this policy">
         <Text>
-          High Country Housing is a student housing information project
-          maintained by the App State CIS 4850 Project Team. This policy
+          High Country Housing is a housing information service. This policy
           explains how the site handles personal information when you browse
           listings, sign in, or use available submission features.
         </Text>
@@ -31,12 +30,13 @@ export default function PrivacyPolicy() {
           may remain until removed or the account is deleted.
         </Text>
         <Text mb={3}>
-          For agency and external accounts created by staff, we store the
-          account name, email address, a hash of the chosen password, setup link
-          hashes and expiration times, activation time, and agency or property
-          access assignments. We do not store passwords in plain text. We also
-          record the policy versions and the time you explicitly agree to the
-          submission terms and acknowledge this policy.
+          For password registration we store your login username, email address
+          and a password hash. For agency and external accounts created by
+          staff, we store the account name, email address, a hash of the chosen
+          password, setup link hashes and expiration times, activation time, and
+          agency or property access assignments. We do not store passwords in
+          plain text. We also record the policy versions and the time you
+          explicitly agree to the submission terms and acknowledge this policy.
         </Text>
         <Text mb={3}>
           The server processes IP addresses, browser or device information,

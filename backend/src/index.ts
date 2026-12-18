@@ -4,7 +4,7 @@ import bodyParser from "body-parser";
 import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
 
 import indexRouter from "./routes/index.js";
-import { auth, isExternalAccount } from "./auth/index.js";
+import { auth } from "./auth/index.js";
 import { config } from "./config.js";
 import redis from "./db/redis.js";
 import { createAccountRouter } from "./routes/account.js";
@@ -14,7 +14,6 @@ import { query } from "./db/query.js";
 import { execute } from "./db/execute.js";
 import { ensureAuthProfile } from "./auth/ensureProfile.js";
 import { generateUniqueUsername } from "./utils/generateUsername.js";
-import { isVerifiedAppStateUser } from "./auth/policy.js";
 import { verifiedProxyClientIp } from "./utils/proxyClientIp.js";
 import { db } from "./db/connections.js";
 import { createReviewPhotoRouter } from "./routes/review-photos.js";
@@ -115,12 +114,7 @@ async function startServer() {
           headers as Parameters<typeof fromNodeHeaders>[0],
         ),
       });
-      if (
-        !session ||
-        (!isVerifiedAppStateUser(session.user) &&
-          !(await isExternalAccount(session.user.id)))
-      )
-        return undefined;
+      if (!session) return undefined;
       const users = await query<{ status: string }>(
         "SELECT status FROM users WHERE id = ?",
         [session.user.id],

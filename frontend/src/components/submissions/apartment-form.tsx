@@ -73,7 +73,7 @@ export default function ApartmentForm() {
     return (
       <SignInRequired
         title="Sign in to suggest a listing"
-        description="Use your App State account to suggest a missing property or rental agency. Staff verify every suggestion before it appears on the site."
+        description="Use your High Country Housing account to suggest a missing property or rental agency. Staff verify every suggestion before it appears on the site."
       />
     );
   return (

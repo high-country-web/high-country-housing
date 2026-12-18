@@ -1,0 +1,3 @@
+ALTER TABLE users
+  ADD COLUMN username VARCHAR(30) NULL UNIQUE,
+  ADD COLUMN displayUsername VARCHAR(30) NULL;

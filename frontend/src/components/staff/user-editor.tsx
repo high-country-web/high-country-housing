@@ -96,7 +96,7 @@ export default function UserEditor({
           ? user.activated_at
             ? "External account"
             : "External account awaiting password setup"
-          : "App State account"}
+          : "High Country Housing account"}
       </Text>
       <form
         onSubmit={async (event) => {

@@ -10,24 +10,22 @@ export default function TermsOfUse() {
     <LegalLayout title="Terms of Use" lastUpdated="December 10, 2026">
       <LegalSection title="1. Using High Country Housing">
         <Text>
-          These terms govern use of High Country Housing, a student project
-          maintained by the App State CIS 4850 Project Team. By using the
-          service, you agree to these terms. If you do not agree, stop using the
-          service. The site provides housing information and student
-          experiences; it does not arrange leases or act as a landlord, property
-          manager, or rental agent.
+          These terms govern use of High Country Housing. By using the service,
+          you agree to these terms. If you do not agree, stop using the service.
+          The site provides housing information and student experiences; it does
+          not arrange leases or act as a landlord, property manager, or rental
+          agent.
         </Text>
       </LegalSection>
       <LegalSection title="2. Accounts and eligibility">
         <Text>
-          Browsing public information does not require an account. Sign-in for
-          students requires a verified App State Google account ending in
-          @appstate.edu. Staff may also create agency or external accounts that
-          sign in with an email address and password. Property editing access is
-          limited to the agencies or individual properties assigned by staff.
-          Use your own account and keep it secure. Do not impersonate another
-          person or bypass eligibility checks. Features may be limited, under
-          development, or unavailable.
+          Browsing public information does not require an account. You can sign
+          in with Google or register with a username, email address and
+          password. Agency accounts can still use email and password. Property
+          editing access is limited to the agencies or individual properties
+          assigned by staff. Use your own account and keep it secure. Do not
+          impersonate another person or bypass eligibility checks. Features may
+          be limited, under development, or unavailable.
         </Text>
       </LegalSection>
       <LegalSection title="3. Housing information">

@@ -58,7 +58,7 @@ export default function SignInRequired({
             w={{ base: "100%", sm: "auto" }}
             _hover={{ bg: "#ffd45c" }}
           >
-            <NextLink href="/auth/login">Sign in with App State</NextLink>
+            <NextLink href="/auth/login">Sign in or create an account</NextLink>
           </Button>
           <Button
             asChild

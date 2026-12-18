@@ -1,6 +1,6 @@
 import SEO from "@/components/seo";
 import { useAuth } from "@/components/ui/auth-provider";
-import { signInWithEmail, signInWithGoogle } from "@/utils/api/auth";
+import { signIn, signInWithGoogle, signUp } from "@/utils/api/auth";
 import {
   Box,
   Button,
@@ -16,7 +16,7 @@ import {
 } from "@chakra-ui/react";
 import NextLink from "next/link";
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { FaGoogle } from "react-icons/fa";
 import { LuHeart, LuMapPin, LuMessageSquare } from "react-icons/lu";
 
@@ -25,10 +25,7 @@ export default function AuthLogin() {
   const { session, loading } = useAuth();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
-  const [external, setExternal] = useState(false);
-  useEffect(() => {
-    if (router.query.mode === "agency") setExternal(true);
-  }, [router.query.mode]);
+  const [register, setRegister] = useState(false);
   const handleGoogleLogin = async () => {
     setError("");
     setPending(true);
@@ -138,13 +135,15 @@ export default function AuthLogin() {
                   HIGH COUNTRY HOUSING
                 </Text>
                 <Heading as="h1" size="2xl" color="var(--site-heading)" mb={3}>
-                  Welcome to the Hub
+                  {session
+                    ? "Welcome back"
+                    : register
+                      ? "Create an account"
+                      : "Sign in"}
                 </Heading>
 
                 <Text color="var(--site-muted)" fontSize="md">
-                  {external
-                    ? "Sign in to manage your properties and account."
-                    : "Your Boone housing search starts here."}
+                  Save favorites and share your experience in Boone.
                 </Text>
               </Box>
 
@@ -155,31 +154,43 @@ export default function AuthLogin() {
                     <NextLink href="/account">Go to your account</NextLink>
                   </Button>
                 </Stack>
-              ) : external ? (
+              ) : (
                 <Stack gap={4}>
-                  <Heading as="h2" size="md">
-                    Agency or external login
-                  </Heading>
-                  <Text fontSize="sm">
-                    Use the account created for you by staff. If you need access
-                    or a password reset, contact the site staff for a setup
-                    link.
+                  <Button
+                    size="lg"
+                    bg="#ffc72c"
+                    color="#111"
+                    onClick={handleGoogleLogin}
+                    disabled={loading || pending}
+                  >
+                    <FaGoogle />
+                    Continue with Google
+                  </Button>
+                  <Text textAlign="center" fontSize="sm">
+                    or use a password
                   </Text>
                   <form
                     onSubmit={async (event) => {
                       event.preventDefault();
                       const data = new FormData(event.currentTarget);
+                      const identifier = String(data.get("identifier")).trim();
+                      const password = String(data.get("password"));
                       setPending(true);
                       setError("");
                       try {
-                        await signInWithEmail(
-                          String(data.get("email")).trim(),
-                          String(data.get("password")),
-                        );
+                        if (register)
+                          await signUp(
+                            identifier,
+                            String(data.get("email")).trim(),
+                            password,
+                          );
+                        else await signIn(identifier, password);
                         window.location.assign("/account");
                       } catch {
                         setError(
-                          "Could not sign in. Check your email and password, or ask staff to confirm your account is active.",
+                          register
+                            ? "Could not create your account. Try another username or sign in if already registered."
+                            : "Check your username or email and password and try again.",
                         );
                         setPending(false);
                       }
@@ -187,22 +198,46 @@ export default function AuthLogin() {
                   >
                     <Stack gap={4}>
                       <Field.Root required>
-                        <Field.Label>Email address</Field.Label>
+                        <Field.Label>
+                          {register ? "Username" : "Username or email"}
+                        </Field.Label>
                         <Input
-                          name="email"
-                          type="email"
-                          required
+                          name="identifier"
                           autoComplete="username"
+                          required
+                          pattern={register ? "[a-zA-Z0-9_.]{3,30}" : undefined}
                         />
+                        {register && (
+                          <Field.HelperText>
+                            3–30 letters, numbers, periods or underscores. Your
+                            public review name is separate.
+                          </Field.HelperText>
+                        )}
                       </Field.Root>
+                      {register && (
+                        <Field.Root required>
+                          <Field.Label>Email address</Field.Label>
+                          <Input
+                            name="email"
+                            type="email"
+                            autoComplete="email"
+                            required
+                          />
+                        </Field.Root>
+                      )}
                       <Field.Root required>
-                        <Field.Label>Password</Field.Label>
+                        <Field.Label>
+                          Password{register && " (12–128 characters)"}
+                        </Field.Label>
                         <Input
                           name="password"
                           type="password"
-                          required
+                          autoComplete={
+                            register ? "new-password" : "current-password"
+                          }
+                          minLength={register ? 12 : undefined}
                           maxLength={128}
-                          autoComplete="current-password"
+                          required
                         />
                       </Field.Root>
                       <Button
@@ -210,66 +245,28 @@ export default function AuthLogin() {
                         loading={pending}
                         disabled={loading || pending}
                       >
-                        Sign in
+                        {register ? "Create account" : "Sign in"}
                       </Button>
                     </Stack>
                   </form>
                   <Button
-                    type="button"
                     variant="outline"
                     disabled={pending}
                     onClick={() => {
-                      setExternal(false);
+                      setRegister(!register);
                       setError("");
                     }}
                   >
-                    Use App State Google login
-                  </Button>
-                </Stack>
-              ) : (
-                <Stack gap={3}>
-                  <Button
-                    size="lg"
-                    width="100%"
-                    bg="#ffc72c"
-                    color="#111111"
-                    borderWidth="1px"
-                    borderColor="#ffc72c"
-                    whiteSpace="normal"
-                    height="auto"
-                    minH="52px"
-                    py={3}
-                    _hover={{
-                      bg: "#e5b324",
-                      borderColor: "#e5b324",
-                    }}
-                    onClick={handleGoogleLogin}
-                    loading={pending}
-                    loadingText="Connecting to Google"
-                    disabled={loading || pending}
-                  >
-                    <FaGoogle />
-                    Continue with App State Google
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    minH="48px"
-                    disabled={loading || pending}
-                    onClick={() => {
-                      setExternal(true);
-                      setError("");
-                    }}
-                  >
-                    Agency &amp; external sign in
+                    {register
+                      ? "Already registered? Sign in"
+                      : "Create an account"}
                   </Button>
                 </Stack>
               )}
-
               {(error || router.query.error) && (
                 <Text role="alert" color="fg.error">
                   {error ||
-                    "Google sign-in was unsuccessful. Please try again with your App State email."}
+                    "Google sign-in was unsuccessful. Please try again."}
                 </Text>
               )}
 
@@ -282,9 +279,7 @@ export default function AuthLogin() {
                 color="var(--site-muted)"
                 lineHeight="1.6"
               >
-                Students sign in with App State Google accounts. Agency and
-                external accounts are created by staff. By signing in, you agree
-                to our{" "}
+                By continuing, you agree to our{" "}
                 <NextLink
                   href="/legal/terms"
                   style={{ textDecoration: "underline" }}

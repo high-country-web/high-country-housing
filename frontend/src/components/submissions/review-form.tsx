@@ -104,7 +104,7 @@ export default function ReviewForm() {
     return (
       <SignInRequired
         title="Sign in to share your experience"
-        description="Use your App State account to submit an apartment review or suggest a missing property. Your identity is not displayed with published reviews."
+        description="Use your High Country Housing account to submit an apartment review or suggest a missing property. Your identity is not displayed with published reviews."
       />
     );
   if (profile?.role === "property_manager")

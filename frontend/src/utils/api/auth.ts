@@ -54,3 +54,10 @@ export function signInWithGoogle(): string {
   // A browser navigation lets the API set its OAuth state cookie first-party.
   return `${API_URL}/auth/google/start`;
 }
+
+export const signUp = (username: string, email: string, password: string) =>
+  authRequest("sign-up/email", { username, name: username, email, password });
+export const signIn = (identifier: string, password: string) =>
+  identifier.includes("@")
+    ? signInWithEmail(identifier, password)
+    : authRequest("sign-in/username", { username: identifier, password });

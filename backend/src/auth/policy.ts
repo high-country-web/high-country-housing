@@ -5,16 +5,6 @@ import {
   getSessionFromCtx,
 } from "better-auth/api";
 
-export function isVerifiedAppStateUser(
-  user: { email?: unknown; emailVerified?: unknown } | null | undefined,
-): boolean {
-  return (
-    user?.emailVerified === true &&
-    typeof user.email === "string" &&
-    /^[^@\s]+@appstate\.edu$/i.test(user.email)
-  );
-}
-
 // Shared by production and the isolated authentication tests.
 export function createAuthPolicy(
   isExternalAccount: (userId: string) => Promise<boolean>,
@@ -22,7 +12,7 @@ export function createAuthPolicy(
   return {
     emailAndPassword: {
       enabled: true,
-      disableSignUp: true,
+
       minPasswordLength: 12,
       maxPasswordLength: 128,
     },
@@ -31,14 +21,12 @@ export function createAuthPolicy(
       // Runs for new users, account linking, and returning OAuth sign-ins.
       validateUserInfo: ({ user, source }) => {
         if (
-          source.method !== "oauth" ||
-          source.oauth?.providerId !== "google" ||
-          !isVerifiedAppStateUser(user)
+          source.method === "oauth" &&
+          (source.oauth?.providerId !== "google" || !user.emailVerified)
         ) {
           return {
-            error: "appstate_google_required",
-            errorDescription:
-              "Sign in with your verified @appstate.edu Google account.",
+            error: "verified_google_required",
+            errorDescription: "Sign in with your verified Google account.",
           };
         }
       },
@@ -103,7 +91,8 @@ export function createAuthPolicy(
 
             if (
               (user as { status?: string } | null)?.status !== "active" ||
-              (!isVerifiedAppStateUser(user) &&
+              (!user?.emailVerified &&
+                !(user as { username?: string } | null)?.username &&
                 !(await isExternalAccount(session.userId)))
             ) {
               throw new APIError("FORBIDDEN", {
@@ -121,16 +110,13 @@ export function createAuthPolicy(
 
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
-        if (ctx.path === "/sign-in/email") {
-          const record = await ctx.context.internalAdapter.findUserByEmail(
-            String(ctx.body?.email ?? "").toLowerCase(),
-          );
-          if (!record || !(await isExternalAccount(record.user.id))) {
-            throw new APIError("UNAUTHORIZED", {
-              message: "Invalid email or password.",
-            });
-          }
-        }
+        if (
+          ctx.path === "/sign-up/email" &&
+          (typeof ctx.body?.username !== "string" || !ctx.body.username)
+        )
+          throw new APIError("BAD_REQUEST", {
+            message: "A username is required.",
+          });
         if (ctx.path !== "/sign-out") {
           const session = await getSessionFromCtx(ctx);
 
@@ -141,7 +127,8 @@ export function createAuthPolicy(
 
             if (
               (user as { status?: string } | null)?.status !== "active" ||
-              (!isVerifiedAppStateUser(user) &&
+              (!user?.emailVerified &&
+                !(user as { username?: string } | null)?.username &&
                 !(await isExternalAccount(session.user.id)))
             ) {
               throw new APIError("FORBIDDEN", {

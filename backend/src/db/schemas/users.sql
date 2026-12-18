@@ -2,6 +2,8 @@
 -- Field names match src/auth/policy.ts. Passwords belong in auth_accounts.
 CREATE TABLE users (
   id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(30) NULL UNIQUE,
+  displayUsername VARCHAR(30) NULL,
   auth_name VARCHAR(255) NOT NULL,
   email VARCHAR(255) NOT NULL UNIQUE,
   email_verified BOOLEAN NOT NULL DEFAULT FALSE,
