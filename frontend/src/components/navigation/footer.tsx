@@ -131,6 +131,8 @@ export default function Footer() {
             Built by{" "}
             <Link
               href="https://highcountryweb.dev"
+              target="_blank"
+              rel="noopener noreferrer"
               color="white"
               fontWeight="bold"
               _hover={{ color: "#ffc72c", textDecoration: "underline" }}
