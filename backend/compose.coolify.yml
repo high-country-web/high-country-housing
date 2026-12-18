@@ -1,0 +1,39 @@
+services:
+  backend:
+    image: ghcr.io/high-country-web/high-country-housing-backend:latest
+    pull_policy: always
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      MYSQL_HOST: ${MYSQL_HOST}
+      MYSQL_PORT: ${MYSQL_PORT}
+      MYSQL_USERNAME: ${MYSQL_USERNAME}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DBNAME: ${MYSQL_DBNAME}
+      REDIS_URL: ${REDIS_URL}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+      CLOUDFLARE_R2_ACCESS_KEY_ID: ${CLOUDFLARE_R2_ACCESS_KEY_ID}
+      CLOUDFLARE_R2_SECRET_ACCESS_KEY: ${CLOUDFLARE_R2_SECRET_ACCESS_KEY}
+      CLOUDFLARE_R2_BUCKET_NAME: ${CLOUDFLARE_R2_BUCKET_NAME}
+      CLOUDFLARE_R2_CONNECTION_STRING: ${CLOUDFLARE_R2_CONNECTION_STRING}
+      FRONTEND_URL: ${FRONTEND_URL}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      AUTH_PROXY_SECRET: ${AUTH_PROXY_SECRET:-}
+      SPONSORED_PROPERTY_SLUGS: ${SPONSORED_PROPERTY_SLUGS:-}
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    expose:
+      - "3000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
