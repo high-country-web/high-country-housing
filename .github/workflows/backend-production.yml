@@ -1,15 +1,11 @@
 name: Backend production image
 
 on:
-  # pull_request:
-  #   paths:
-  #     - "backend/**"
-  #     - ".github/workflows/backend-production.yml"
-  # push:
-  #   branches: [main]
-  #   paths:
-  #     - "backend/**"
-  #     - ".github/workflows/backend-production.yml"
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-production.yml"
   workflow_dispatch:
 
 permissions:
@@ -28,6 +24,19 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Build and test authentication before publishing
+        working-directory: backend
+        run: |
+          npm ci
+          npm run build
+          node --test auth.test.mjs
       - name: Set image name
         id: image
         env:
