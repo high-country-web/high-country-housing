@@ -2,6 +2,7 @@ import {
   Box,
   Container,
   Flex,
+  Link,
   SimpleGrid,
   Stack,
   Text,
@@ -125,6 +126,17 @@ export default function Footer() {
         >
           <Text>
             © 2026 High Country Housing
+          </Text>
+          <Text>
+            Built by{" "}
+            <Link
+              href="https://highcountryweb.dev"
+              color="white"
+              fontWeight="bold"
+              _hover={{ color: "#ffc72c", textDecoration: "underline" }}
+            >
+              High Country Web LLC
+            </Link>
           </Text>
           <Flex as="nav" aria-label="Legal" gap={5}>
             <NextLink href="/legal/privacy">

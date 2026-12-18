@@ -1,4 +1,4 @@
-/** Refresh map data: npm run data:appalcart -- [gtfs.zip] */
+/** Refresh map data: bun run data:appalcart [gtfs.zip] */
 import { parse } from "csv-parse/sync";
 import { strFromU8, unzipSync } from "fflate";
 import { mkdir, readFile, writeFile } from "node:fs/promises";

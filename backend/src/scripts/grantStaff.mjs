@@ -1,7 +1,7 @@
 import "dotenv/config";
 import mysql from "mysql2/promise";
 const email = process.argv[2];
-if (!email || !/^[^@\s]+@[^@\s]+$/i.test(email)) throw new Error("Usage: npm run staff:grant -- you@example.com (must already be signed up)");
+if (!email || !/^[^@\s]+@[^@\s]+$/i.test(email)) throw new Error("Usage: bun run staff:grant you@example.com (must already be signed up)");
 const db = await mysql.createConnection({ host: process.env.MYSQL_HOST, port: Number(process.env.MYSQL_PORT), user: process.env.MYSQL_USERNAME, password: process.env.MYSQL_PASSWORD, database: process.env.MYSQL_DBNAME });
 try {
   const [result] = await db.execute("UPDATE users SET role = 'staff' WHERE email = ? AND email_verified = 1 AND status = 'active'", [email]);

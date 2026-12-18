@@ -1,26 +1,27 @@
 {
+  "packageManager": "bun@1.4.5",
   "name": "high-country-housing-backend",
   "version": "0.2.1",
   "description": "",
   "license": "MIT",
   "type": "module",
-  "main": "src/index.js",
+  "main": "dist/index.js",
   "scripts": {
-    "db:legal": "node src/scripts/migrateLegal.mjs",
-    "db:onboarding": "node src/scripts/migrateOnboarding.mjs",
-    "db:agency-access": "node src/scripts/migrateAgencyAccess.mjs",
-    "db:accounts": "node src/scripts/setupAccounts.mjs",
-    "staff:grant": "node src/scripts/grantStaff.mjs",
-    "dev": "tsx watch src/index.ts",
-    "start": "node dist/index.js",
-    "build": "tsc -p .",
-    "db:setup": "tsx src/scripts/setupDatabase.ts",
-    "check:services": "tsx src/scripts/checkServices.ts",
+    "db:legal": "bun src/scripts/migrateLegal.mjs",
+    "db:onboarding": "bun src/scripts/migrateOnboarding.mjs",
+    "db:agency-access": "bun src/scripts/migrateAgencyAccess.mjs",
+    "db:accounts": "bun src/scripts/setupAccounts.mjs",
+    "staff:grant": "bun src/scripts/grantStaff.mjs",
+    "dev": "bun --watch src/index.ts",
+    "start": "bun dist/index.js",
+    "build": "bun --bun run tsc -p .",
+    "db:setup": "bun src/scripts/setupDatabase.ts",
+    "check:services": "bun src/scripts/checkServices.ts",
     "format": "prettier --write \"**/*.{json,ts,sql}\"",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "db:parking": "node src/scripts/migrateParking.mjs",
-    "db:property-corrections": "node src/scripts/migratePropertyCorrections.mjs"
+    "db:parking": "bun src/scripts/migrateParking.mjs",
+    "db:property-corrections": "bun src/scripts/migratePropertyCorrections.mjs"
   },
   "devDependencies": {
     "@types/body-parser": "^2.2.0",
@@ -34,7 +35,6 @@
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-import": "^2.32.0",
     "prettier": "^3.10.2",
-    "ts-node": "^10.9.2",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0"
   },
@@ -56,7 +56,6 @@
     "nanoid": "^6.0.2",
     "prettier-plugin-sql": "^0.20.0",
     "redis": "^6.4.0",
-    "tsx": "^4.23.15",
     "unique-username-generator": "^1.5.1",
     "validator": "^13.15.35"
   }

@@ -5,7 +5,6 @@ import {
   getSessionFromCtx,
 } from "better-auth/api";
 
-// Shared by production and the isolated authentication tests.
 export function createAuthPolicy(
   isExternalAccount: (userId: string) => Promise<boolean>,
 ) {

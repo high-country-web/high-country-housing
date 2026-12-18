@@ -18,7 +18,10 @@ The production domain is `https://hchousing.com`, with the API at
 5. Deploy both services, verify sign-in on the new domain, then redirect the old
    frontend domain to `https://hchousing.com`, preserving paths and query strings.
 
-The npm packages are `high-country-housing` (frontend) and
+Use Bun 1.4.5 for both packages and Node.js 24 for the frontend. Run `bun install --frozen-lockfile` in each of
+`frontend` and `backend`, then `bun run dev` in separate terminals.
+
+The packages are `high-country-housing` (frontend) and
 `high-country-housing-backend` (backend). Existing worker, storage bucket, and
 database identifiers retain their legacy names so deployments continue using
 the same resources. Avatar seeds, saved map preference keys, and proxy header
@@ -71,7 +74,7 @@ Both `/submit` forms require an explicit agreement to the Terms of Use and
 acknowledgment of the Privacy Policy. The backend verifies the current versions
 and stores the authenticated account's first acceptance time for each policy
 version pair. Before deploying these changes to an existing database, run
-`npm run db:legal` from `backend` (migration 007). New database setups include the
+`bun run db:legal` from `backend` (migration 007). New database setups include the
 table automatically. Update the version constants in
 `backend/src/routes/submission-terms.ts` whenever either published policy changes.
 
@@ -96,7 +99,7 @@ database setup includes the column.
 New accounts see a welcome guide explaining their generated public profile,
 staff access to account email, and suggested next steps. Completion is stored
 per account and the guide can be reopened in My Account. Before deploying this
-feature, run `npm run db:onboarding` from `backend` to apply
+feature, run `bun run db:onboarding` from `backend` to apply
 `backend/src/db/migrations/014_account_onboarding.sql` to existing
 databases, then deploy the backend and frontend together. The migration marks
 existing profiles as complete so returning users are not interrupted. New
@@ -126,8 +129,8 @@ available.
 
 ### Refresh AppalCART map data
 
-From `frontend`, run `npm run data:appalcart` to download the current GTFS feed,
-or `npm run data:appalcart -- /path/to/gtfs.zip` to use a local feed. The Node.js
+From `frontend`, run `bun run data:appalcart` to download the current GTFS feed,
+or `bun run data:appalcart /path/to/gtfs.zip` to use a local feed. The Node.js
 updater writes `frontend/src/data/appalcart.json`, preserving route shapes and
 stop associations while excluding Game Day and Night Owl services. Requires
 Node.js 20 or newer.
@@ -135,7 +138,7 @@ Node.js 20 or newer.
 Map layer visibility and bus route selections are remembered in this browser.
 Enable bus routes and select multiple routes in the Map layers panel.
 
-Before deploying parking prices to an existing database, run `npm run db:parking`
+Before deploying parking prices to an existing database, run `bun run db:parking`
 from `backend` (or apply migration `015_property_parking_prices.sql` once). The
 migration adds optional prices and notes; existing parking types remain intact.
 Map settings are saved on the current device and browser, including an empty bus

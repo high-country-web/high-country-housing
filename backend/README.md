@@ -31,7 +31,7 @@ characters in usernames and passwords when placing them in a URL.
 Check both services without starting OAuth or object storage:
 
 ```powershell
-npm run check:services
+bun run check:services
 ```
 
 The command only pings the two services and counts tables in the configured
@@ -44,7 +44,7 @@ For a brand-new MySQL or MariaDB server/database, the repository can perform the
 bootstrap:
 
 ```powershell
-npm run db:setup
+bun run db:setup
 ```
 
 The setup reads database values from `.env`, confirms the server is MySQL 8.0.16+
@@ -86,7 +86,7 @@ PORT=3001
 ```
 
 Also supply the existing database, Redis, object storage, and Better Auth secret
-settings from `example.env`. Start the backend with `npm run dev`, then start the
+settings from `example.env`. The API runs on Bun 1.4.5. Use `bun run build` followed by `bun run start` for production. For development, start the backend with `bun run dev`, then start the
 frontend on port 3000. Use the same `localhost` hostname for both services.
 Visit `/auth/login` and sign in with a verified Google account.
 Successful sign-in returns to the home page and shows **Sign out** in navigation.
@@ -142,7 +142,7 @@ Agency-only suggestions do not require a residential address. Reviews remain
 attached to properties, with the managing agency shown in the property selector.
 
 After migration 001, run `src/db/migrations/002_property_and_agency_submissions.sql`
-once in phpMyAdmin for an existing database. `npm run db:accounts` also applies
+once in phpMyAdmin for an existing database. `bun run db:accounts` also applies
 these additions when needed. Fresh bootstraps already include the new fields.
 Migration 002 only changes the schema; it inserts no example agencies or properties.
 
@@ -156,7 +156,7 @@ must be checked by staff before your team adds records to the catalog.
 
 For generated usernames and avatar customization, run migration
 `src/db/migrations/003_generated_profiles.sql` once after your existing setup,
-or use `npm run db:accounts` to apply missing additions. It preserves existing
+or use `bun run db:accounts` to apply missing additions. It preserves existing
 usernames. New usernames are generated on the server with uniqueness checks and
 a one-minute regeneration cooldown. Custom username text is rejected by the API.
 Avatar style, palette, and shuffle seed are stored in `user_profiles`; neither
@@ -181,14 +181,14 @@ It adds the explicit `property_manager` role and migrates users with existing
 property or agency assignments. Property managers cannot submit resident
 reviews; staff can promote or demote accounts among all three roles.
 
-Alternatively, from the backend directory run `npm run db:accounts`. This checks
+Alternatively, from the backend directory run `bun run db:accounts`. This checks
 for each addition before applying it and preserves existing tables. Do not run
 `db:setup` on a populated database. To grant staff access from the terminal, use
-`npm run staff:grant -- you@example.com`.
+`bun run staff:grant you@example.com`.
 
 Favorites and reviews reference real database property IDs. If your database is
 empty but the site still shows its three demo listings, optionally run
-`npm run db:accounts -- --seed-demo` to insert only missing demo apartments from
+`bun run db:accounts --seed-demo` to insert only missing demo apartments from
 the frontend catalog. Existing property data and publication status are preserved.
 These are demonstration listings, not newly verified housing data.
 
@@ -216,9 +216,6 @@ the user's active status and database role on every request. Mutations require
 the configured frontend Origin. Users cannot assign themselves staff access.
 Account deletion cascades to favorites, reviews, sessions, and linked auth accounts;
 apartment suggestions are retained with their user association removed.
-
-Run authorization tests with `node --import tsx --test tests/accounts.test.mjs
-tests/auth-policy.test.mjs`.
 
 ```mermaid
 erDiagram
@@ -272,7 +269,7 @@ Use MySQL 8.0.16 or newer, or MariaDB 10.6 or newer. The schema uses enforced
 CHECK constraints and the cross-compatible `utf8mb4_unicode_ci` collation; it
 is not intended for SQLite.
 
-Install backend dependencies with `npm ci`. From the **backend directory**, open
+Install backend dependencies with `bun install --frozen-lockfile`. From the **backend directory**, open
 the MySQL client with a database user allowed to create tables:
 
 ```powershell
