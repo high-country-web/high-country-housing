@@ -85,7 +85,7 @@ export default function AuthLogin() {
                   fontSize="xs"
                   fontWeight="bold"
                   letterSpacing="0.14em"
-                  color="#ffc72c"
+                  color="var(--site-brand-accent)"
                   mb={5}
                 >
                   AT HOME IN BOONE
@@ -102,15 +102,15 @@ export default function AuthLogin() {
               </Box>
               <Stack gap={5} mt={12} fontSize="sm">
                 <Flex gap={3} align="center">
-                  <LuMapPin color="#ffc72c" size={20} />
+                  <LuMapPin color="var(--site-brand-accent)" size={20} />
                   Explore housing around Boone
                 </Flex>
                 <Flex gap={3} align="center">
-                  <LuHeart color="#ffc72c" size={20} />
+                  <LuHeart color="var(--site-brand-accent)" size={20} />
                   Keep your favorite places together
                 </Flex>
                 <Flex gap={3} align="center">
-                  <LuMessageSquare color="#ffc72c" size={20} />
+                  <LuMessageSquare color="var(--site-brand-accent)" size={20} />
                   Share your experience with students
                 </Flex>
               </Stack>
@@ -167,8 +167,8 @@ export default function AuthLogin() {
                 <Stack gap={4}>
                   <Button
                     size="lg"
-                    bg="#ffc72c"
-                    color="#111"
+                    bg="var(--site-accent-bg)"
+                    color="var(--site-accent-contrast)"
                     onClick={handleGoogleLogin}
                     disabled={loading || pending}
                   >

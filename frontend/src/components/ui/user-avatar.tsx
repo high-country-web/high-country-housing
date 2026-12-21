@@ -9,7 +9,7 @@ export const avatarPalettes = {
 export default function UserAvatar({
   seed,
   variant = "beam",
-  palette = "gold",
+  palette = "forest",
   size = 36,
 }: {
   seed: string;
@@ -22,7 +22,7 @@ export default function UserAvatar({
       size={size}
       name={seed}
       variant={variant}
-      colors={avatarPalettes[palette] || avatarPalettes.gold}
+      colors={avatarPalettes[palette] || avatarPalettes.forest}
     />
   );
 }

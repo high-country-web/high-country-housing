@@ -162,7 +162,7 @@ export default function AgencyPage() {
                       borderWidth="1px"
                       borderColor="var(--site-border)"
                       borderLeftWidth="4px"
-                      borderLeftColor="#ffc72c"
+                      borderLeftColor="var(--site-accent-fg)"
                       borderRadius="xl"
                       boxShadow="0 8px 24px rgb(0 0 0 / 10%)"
                     >
@@ -234,10 +234,10 @@ export default function AgencyPage() {
                     !agency.phone &&
                     !agency.email &&
                     !website && (
-                    <Text color="var(--site-muted)">
-                      Contact information has not been provided.
-                    </Text>
-                  )}
+                      <Text color="var(--site-muted)">
+                        Contact information has not been provided.
+                      </Text>
+                    )}
                 </Stack>
               </Flex>
 

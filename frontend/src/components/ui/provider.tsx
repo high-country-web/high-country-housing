@@ -35,9 +35,9 @@ const system = createSystem(
                 },
               },
               solid: {
-                bg: "#ffc72c",
-                color: "#111111",
-                _hover: { bg: "#e5b324" },
+                bg: "var(--site-accent-bg)",
+                color: "var(--site-accent-contrast)",
+                _hover: { bg: "var(--site-accent-hover)" },
               },
             },
           },

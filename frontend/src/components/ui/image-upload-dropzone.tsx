@@ -109,9 +109,9 @@ export default function ImageUploadDropzone({
         aria-describedby={helpId}
         borderWidth="2px"
         borderStyle="dashed"
-        borderColor={dragging ? "#ffc72c" : "var(--site-border)"}
+        borderColor={dragging ? "var(--site-accent-fg)" : "var(--site-border)"}
         borderRadius="xl"
-        bg={dragging ? "rgba(255, 199, 44, 0.12)" : "var(--site-surface)"}
+        bg={dragging ? "var(--site-accent-soft)" : "var(--site-surface)"}
         px={5}
         py={{ base: 7, md: 9 }}
         textAlign="center"
@@ -122,9 +122,15 @@ export default function ImageUploadDropzone({
         _hover={
           disabled
             ? undefined
-            : { borderColor: "#ffc72c", bg: "rgba(255, 199, 44, 0.07)" }
+            : {
+                borderColor: "var(--site-accent-fg)",
+                bg: "var(--site-accent-soft)",
+              }
         }
-        _focusVisible={{ outline: "3px solid #ffc72c", outlineOffset: "3px" }}
+        _focusVisible={{
+          outline: "3px solid var(--site-accent-fg)",
+          outlineOffset: "3px",
+        }}
         onClick={openPicker}
         onKeyDown={handleKeyDown}
         onDragEnter={(event: DragEvent<HTMLDivElement>) => {
@@ -159,7 +165,7 @@ export default function ImageUploadDropzone({
           align="center"
           justify="center"
           borderRadius="full"
-          bg="rgba(255, 199, 44, 0.16)"
+          bg="var(--site-accent-soft)"
           color="var(--site-heading)"
           css={{ "& > svg": { width: "25px", height: "25px" } }}
         >

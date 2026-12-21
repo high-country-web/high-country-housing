@@ -47,10 +47,17 @@ export default function StarRating({
             minW={{ base: "44px", sm: "50px" }}
             h={{ base: "44px", sm: "50px" }}
             p={1}
-            color={rating <= visibleValue ? "#ffc72c" : "var(--site-border)"}
-            _hover={{ color: "#ffc72c", transform: "scale(1.08)" }}
+            color={
+              rating <= visibleValue
+                ? "var(--site-accent-fg)"
+                : "var(--site-border)"
+            }
+            _hover={{
+              color: "var(--site-accent-fg)",
+              transform: "scale(1.08)",
+            }}
             _focusVisible={{
-              outline: "3px solid #ffc72c",
+              outline: "3px solid var(--site-accent-fg)",
               outlineOffset: "2px",
             }}
             css={{ "& > svg": { width: "32px", height: "32px" } }}

@@ -193,9 +193,9 @@ export default function PropertiesList() {
                 loadingText="Searching."
                 minH="48px"
                 flexShrink={0}
-                bg="#ffc72c"
-                color="#111111"
-                _hover={{ bg: "#e5b324" }}
+                bg="var(--site-accent-bg)"
+                color="var(--site-accent-contrast)"
+                _hover={{ bg: "var(--site-accent-hover)" }}
               >
                 Search
               </Button>
@@ -226,7 +226,7 @@ export default function PropertiesList() {
                   style={{
                     width: "100%",
                     height: 24,
-                    accentColor: "#ffc72c",
+                    accentColor: "var(--site-accent-fg)",
                     cursor: "pointer",
                   }}
                 />
@@ -457,7 +457,12 @@ export default function PropertiesList() {
                 verify and add to the site.
               </Text>
             </Box>
-            <Button asChild flexShrink={0} bg="#ffc72c" color="#111111">
+            <Button
+              asChild
+              flexShrink={0}
+              bg="var(--site-accent-bg)"
+              color="var(--site-accent-contrast)"
+            >
               <NextLink href="/submit/">Submit a missing listing</NextLink>
             </Button>
           </Flex>

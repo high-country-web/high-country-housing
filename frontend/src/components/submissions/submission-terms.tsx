@@ -121,7 +121,7 @@ export default function SubmissionTerms({
                 width: "18px",
                 height: "18px",
                 flexShrink: 0,
-                accentColor: "#ffc72c",
+                accentColor: "var(--site-accent-fg)",
               }}
             />
             <label

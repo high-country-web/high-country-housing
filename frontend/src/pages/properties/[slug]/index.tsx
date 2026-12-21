@@ -278,7 +278,7 @@ export default function PropertyPage({
                     borderRadius="xl"
                     p={{ base: 5, md: 7 }}
                     borderLeftWidth="4px"
-                    borderLeftColor="#ffc72c"
+                    borderLeftColor="var(--site-accent-fg)"
                     boxShadow="0 8px 24px rgb(0 0 0 / 10%)"
                   >
                     <Heading
@@ -340,10 +340,13 @@ export default function PropertyPage({
                         },
                       },
                       "& .chakra-button[data-primary]": {
-                        bg: "#ffc72c",
-                        borderColor: "#ffc72c",
-                        color: "#111111",
-                        _hover: { bg: "#e5b025", borderColor: "#e5b025" },
+                        bg: "var(--site-accent-bg)",
+                        borderColor: "var(--site-accent-fg)",
+                        color: "var(--site-accent-contrast)",
+                        _hover: {
+                          bg: "var(--site-accent-hover)",
+                          borderColor: "var(--site-accent-hover)",
+                        },
                       },
                     }}
                   >

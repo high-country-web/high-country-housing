@@ -66,7 +66,7 @@ export default function SEO({
 
       <meta name="author" content="High Country Housing" />
 
-      <meta name="theme-color" content="#111827" />
+      <meta name="theme-color" content="#14271e" />
 
       <meta name="application-name" content="High Country Housing" />
 

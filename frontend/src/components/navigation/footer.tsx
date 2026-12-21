@@ -33,11 +33,11 @@ export default function Footer() {
   return (
     <Box
       as="footer"
-      bg="#111111"
+      bg="var(--site-chrome)"
       color="white"
       flexShrink={0}
       borderTop="4px solid"
-      borderColor="#ffc72c"
+      borderColor="var(--site-brand-accent)"
     >
       <Container
         maxW="1200px"
@@ -53,7 +53,7 @@ export default function Footer() {
             <NextLink href="/" style={{ textDecoration: "none" }}>
               <Text fontSize="xl" fontWeight="bold">
                 High Country{" "}
-                <Text as="span" color="#ffc72c">
+                <Text as="span" color="var(--site-brand-accent)">
                   Housing
                 </Text>
               </Text>
@@ -76,7 +76,7 @@ export default function Footer() {
               <Text
                 fontSize="sm"
                 fontWeight="bold"
-                color="#ffc72c"
+                color="var(--site-brand-accent)"
                 textTransform="uppercase"
                 letterSpacing="0.08em"
                 mb={3}
@@ -98,7 +98,7 @@ export default function Footer() {
                     <Text
                       color="whiteAlpha.800"
                       _hover={{
-                        color: "#ffc72c",
+                        color: "var(--site-brand-accent)",
                         textDecoration: "underline",
                       }}
                     >
@@ -124,9 +124,7 @@ export default function Footer() {
           color="whiteAlpha.700"
           textAlign="center"
         >
-          <Text>
-            © 2026 High Country Housing
-          </Text>
+          <Text>© 2026 High Country Housing</Text>
           <Text>
             Built by{" "}
             <Link
@@ -135,17 +133,22 @@ export default function Footer() {
               rel="noopener noreferrer"
               color="white"
               fontWeight="bold"
-              _hover={{ color: "#ffc72c", textDecoration: "underline" }}
+              _hover={{
+                color: "var(--site-brand-accent)",
+                textDecoration: "underline",
+              }}
             >
               High Country Web LLC
             </Link>
           </Text>
           <Flex as="nav" aria-label="Legal" gap={5}>
             <NextLink href="/legal/privacy">
-              <Text _hover={{ color: "#ffc72c" }}>Privacy</Text>
+              <Text _hover={{ color: "var(--site-brand-accent)" }}>
+                Privacy
+              </Text>
             </NextLink>
             <NextLink href="/legal/terms">
-              <Text _hover={{ color: "#ffc72c" }}>Terms</Text>
+              <Text _hover={{ color: "var(--site-brand-accent)" }}>Terms</Text>
             </NextLink>
           </Flex>
         </Flex>

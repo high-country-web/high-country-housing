@@ -82,7 +82,10 @@ export default function PropertyReviews({
             </Text>
           ) : (
             <NextLink href={`/submit?property=${encodeURIComponent(slug)}`}>
-              <Button bg="#ffc72c" color="#111111">
+              <Button
+                bg="var(--site-accent-bg)"
+                color="var(--site-accent-contrast)"
+              >
                 Submit yours today
               </Button>
             </NextLink>

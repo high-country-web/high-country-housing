@@ -50,12 +50,15 @@ export default function NavBar() {
         h="44px"
         px={3}
         borderRadius="lg"
-        color={isActive ? "#ffc72c" : "whiteAlpha.800"}
-        bg={isActive ? "rgba(255, 199, 44, 0.1)" : "transparent"}
+        color={isActive ? "var(--site-brand-accent)" : "whiteAlpha.800"}
+        bg={isActive ? "rgba(168, 197, 173, 0.12)" : "transparent"}
         fontSize="md"
         fontWeight={isActive ? "semibold" : "medium"}
         _hover={{ bg: "whiteAlpha.100", color: "white" }}
-        _focusVisible={{ outline: "2px solid #ffc72c", outlineOffset: "2px" }}
+        _focusVisible={{
+          outline: "2px solid var(--site-brand-accent)",
+          outlineOffset: "2px",
+        }}
       >
         <NextLink
           href={item.href}
@@ -71,9 +74,9 @@ export default function NavBar() {
     <Box
       as="header"
       flexShrink={0}
-      bg="#111111"
+      bg="var(--site-chrome)"
       color="white"
-      borderBottom="2px solid #ffc72c"
+      borderBottom="2px solid var(--site-brand-accent)"
     >
       <Flex
         maxW="1200px"
@@ -97,7 +100,7 @@ export default function NavBar() {
               whiteSpace={{ base: "normal", sm: "nowrap" }}
             >
               High Country{" "}
-              <Text as="span" color="#ffc72c">
+              <Text as="span" color="var(--site-brand-accent)">
                 Housing
               </Text>
             </Text>
@@ -126,7 +129,7 @@ export default function NavBar() {
                         pathname === item.href ||
                         pathname?.startsWith(`${item.href}/`),
                     )
-                    ? "#ffc72c"
+                    ? "var(--site-brand-accent)"
                     : "white"
                 }
                 _hover={{ bg: "whiteAlpha.100" }}
@@ -193,7 +196,9 @@ export default function NavBar() {
             variant="ghost"
             boxSize="40px"
             minW="40px"
-            color={pathname === "/search" ? "#ffc72c" : "white"}
+            color={
+              pathname === "/search" ? "var(--site-brand-accent)" : "white"
+            }
             bg={pathname === "/search" ? "whiteAlpha.100" : "transparent"}
             _hover={{ bg: "whiteAlpha.100" }}
           >
@@ -224,7 +229,10 @@ export default function NavBar() {
               gap={2}
               color="white"
               css={{ "& svg": { width: "20px", height: "20px" } }}
-              _hover={{ bg: "whiteAlpha.100", color: "#ffc72c" }}
+              _hover={{
+                bg: "whiteAlpha.100",
+                color: "var(--site-brand-accent)",
+              }}
             >
               <NextLink href="/auth/login" aria-label="Sign in">
                 <FiUser aria-hidden="true" />
@@ -252,7 +260,10 @@ export default function NavBar() {
                   bg="transparent"
                   color="white"
                   disabled={loading || signingOut}
-                  _hover={{ bg: "whiteAlpha.100", color: "#ffc72c" }}
+                  _hover={{
+                    bg: "whiteAlpha.100",
+                    color: "var(--site-brand-accent)",
+                  }}
                 >
                   <Box
                     position="relative"
@@ -281,8 +292,8 @@ export default function NavBar() {
                       position="absolute"
                       right="0"
                       bottom="0"
-                      bg="#111111"
-                      color="#ffc72c"
+                      bg="var(--site-chrome)"
+                      color="var(--site-brand-accent)"
                       p="2px"
                       borderRadius="sm"
                       css={{ "& > svg": { width: "12px", height: "12px" } }}

@@ -131,7 +131,10 @@ export default function ReviewForm() {
             connect the property to your manager account.
           </Text>
           <NextLink href="/submit/apartment">
-            <Button bg="#ffc72c" color="#111111">
+            <Button
+              bg="var(--site-accent-bg)"
+              color="var(--site-accent-contrast)"
+            >
               Submit a managed property
             </Button>
           </NextLink>
@@ -336,8 +339,8 @@ export default function ReviewForm() {
               compressingPhotos ||
               rating === 0
             }
-            bg="#ffc72c"
-            color="#111111"
+            bg="var(--site-accent-bg)"
+            color="var(--site-accent-contrast)"
             alignSelf="flex-start"
           >
             {compressingPhotos ? "Compressing photos…" : "Submit review"}

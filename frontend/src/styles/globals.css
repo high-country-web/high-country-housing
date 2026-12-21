@@ -1,35 +1,44 @@
+/* Forest and sage: shared tokens for controls, content, and dark brand chrome. */
 :root {
   color-scheme: light;
-  --site-bg: #f8f9fa;
-  --site-surface: #ffffff;
-  --site-muted-surface: #eeeeee;
-  --site-fg: #333333;
-  --site-heading: #111111;
-  --site-muted: #666666;
-  --site-border: #dddddd;
-  --site-accent-fg: #725600;
+  --site-bg: #f5f2ea;
+  --site-surface: #fffefa;
+  --site-muted-surface: #eaece3;
+  --site-fg: #283b31;
+  --site-heading: #18372a;
+  --site-muted: #5c6b60;
+  --site-border: #d2dbcf;
+  --site-accent-fg: #245c46;
+  --site-accent-bg: #245c46;
+  --site-accent-contrast: #fffefa;
+  --site-accent-hover: #1c4a38;
+  --site-accent-soft: #e2ecdf;
+  --site-brand-accent: #a8c5ad;
+  --site-chrome: #14271e;
   --site-success: #237a45;
   --site-success-bg: #e8f5e9;
-  --site-control: #f7f8fa;
-  --site-control-hover: #eef1f5;
-  --site-accent-soft: #fff4cc;
+  --site-control: #f2f3eb;
+  --site-control-hover: #e5ebdf;
 }
 
 :root.dark {
   color-scheme: dark;
-  --site-bg: #262626;
-  --site-surface: #333333;
-  --site-muted-surface: #404040;
-  --site-fg: #e9e7e3;
-  --site-heading: #faf9f6;
-  --site-muted: #c8c5bf;
-  --site-border: #605e59;
-  --site-accent-fg: #ffc72c;
+  --site-bg: #18211d;
+  --site-surface: #222e27;
+  --site-muted-surface: #2c3b32;
+  --site-fg: #e6ece3;
+  --site-heading: #f5f2ea;
+  --site-muted: #b8c5b9;
+  --site-border: #4d6153;
+  --site-accent-fg: #a8c5ad;
+  --site-accent-bg: #a8c5ad;
+  --site-accent-contrast: #15281d;
+  --site-accent-hover: #bbd4bf;
+  --site-accent-soft: #2c4033;
   --site-success: #75d69a;
   --site-success-bg: #1c3728;
-  --site-control: #3c3c3b;
-  --site-control-hover: #494947;
-  --site-accent-soft: #49432e;
+  --site-control: #29382e;
+  --site-control-hover: #344739;
 }
 
 body {
@@ -39,8 +48,8 @@ body {
 }
 
 ::selection {
-  background: #ffc72c;
-  color: #111111;
+  background: var(--site-accent-bg);
+  color: var(--site-accent-contrast);
 }
 
 .appalcart-stop-popup .maplibregl-popup-content {
@@ -141,8 +150,8 @@ body {
   height: 3rem;
   margin-top: 2rem;
   border-radius: 1rem;
-  background: #ffc72c;
-  color: #111;
+  background: var(--site-accent-bg);
+  color: var(--site-accent-contrast);
   font-size: 1.75rem;
   font-weight: 700;
 }
@@ -179,15 +188,15 @@ body {
   cursor: pointer;
 }
 .error-screen-actions button {
-  background: #ffc72c;
-  color: #111;
-  border-color: #ffc72c;
+  background: var(--site-accent-bg);
+  color: var(--site-accent-contrast);
+  border-color: var(--site-accent-bg);
 }
 .error-screen-actions :is(button, a):hover {
   filter: brightness(0.94);
 }
 .error-screen :is(button, a):focus-visible {
-  outline: 3px solid var(--site-accent-fg, #805b00);
+  outline: 3px solid var(--site-accent-fg, #245c46);
   outline-offset: 3px;
 }
 .error-screen-hint {

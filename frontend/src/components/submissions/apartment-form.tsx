@@ -329,8 +329,8 @@ export default function ApartmentForm() {
             type="submit"
             disabled={!terms.ready}
             loading={pending}
-            bg="#ffc72c"
-            color="#111111"
+            bg="var(--site-accent-bg)"
+            color="var(--site-accent-contrast)"
             alignSelf="flex-start"
           >
             Submit {kind === "property" ? "property" : "agency"} suggestion

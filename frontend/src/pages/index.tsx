@@ -146,13 +146,13 @@ export default function Home() {
 
                 <Button
                   type="submit"
-                  bg="#ffc72c"
-                  color="#111111"
+                  bg="var(--site-accent-bg)"
+                  color="var(--site-accent-contrast)"
                   px={6}
                   fontWeight="bold"
                   borderRadius="5px"
                   _hover={{
-                    bg: "#d9a714",
+                    bg: "var(--site-accent-hover)",
                   }}
                 >
                   Search
@@ -211,12 +211,12 @@ export default function Home() {
                 </Button>
                 <Button
                   asChild
-                  bg="#ffc72c"
-                  color="#111111"
+                  bg="var(--site-accent-bg)"
+                  color="var(--site-accent-contrast)"
                   borderWidth="1px"
-                  borderColor="#ffc72c"
+                  borderColor="var(--site-accent-fg)"
                   fontWeight="semibold"
-                  _hover={{ bg: "#e5b324" }}
+                  _hover={{ bg: "var(--site-accent-hover)" }}
                 >
                   <NextLink href="/properties">View all properties</NextLink>
                 </Button>

@@ -75,7 +75,7 @@ export default function FavoriteButton({
         }}
       >
         <FiHeart
-          fill={saved ? (onImage ? "#ffc72c" : "currentColor") : "none"}
+          fill={saved ? (onImage ? "#245c46" : "currentColor") : "none"}
         />
         {!iconOnly && (saved ? "Saved apartment" : "Save apartment")}
       </Control>

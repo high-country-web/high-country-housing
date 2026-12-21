@@ -189,7 +189,10 @@ export default function PropertiesCard({
             borderColor="var(--site-accent-fg)"
             borderRadius="lg"
             fontWeight="semibold"
-            _hover={{ bg: "#ffc72c", color: "#111111" }}
+            _hover={{
+              bg: "var(--site-accent-bg)",
+              color: "var(--site-accent-contrast)",
+            }}
             _after={{ content: '""', position: "absolute", inset: 0 }}
           >
             <NextLink

@@ -37,7 +37,12 @@ export default function NotFound() {
             404
           </Heading>
 
-          <Box w="60px" h="4px" bg="#ffc72c" borderRadius="full" />
+          <Box
+            w="60px"
+            h="4px"
+            bg="var(--site-accent-bg)"
+            borderRadius="full"
+          />
 
           <Heading
             as="h1"

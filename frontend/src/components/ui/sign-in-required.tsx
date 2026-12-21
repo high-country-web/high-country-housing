@@ -29,7 +29,7 @@ export default function SignInRequired({
           w="56px"
           h="56px"
           borderRadius="full"
-          bg="rgba(255, 199, 44, 0.16)"
+          bg="var(--site-accent-soft)"
           color="var(--site-heading)"
           css={{ "& > svg": { width: "26px", height: "26px" } }}
         >
@@ -53,10 +53,10 @@ export default function SignInRequired({
           <Button
             asChild
             size="lg"
-            bg="#ffc72c"
-            color="#111111"
+            bg="var(--site-accent-bg)"
+            color="var(--site-accent-contrast)"
             w={{ base: "100%", sm: "auto" }}
-            _hover={{ bg: "#ffd45c" }}
+            _hover={{ bg: "var(--site-accent-hover)" }}
           >
             <NextLink href="/auth/login">Sign in or create an account</NextLink>
           </Button>

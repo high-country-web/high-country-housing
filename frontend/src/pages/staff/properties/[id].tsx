@@ -557,7 +557,7 @@ export default function EditProperty({
                           <input
                             type="checkbox"
                             style={{
-                              accentColor: "#ffc72c",
+                              accentColor: "var(--site-accent-fg)",
                               width: "16px",
                               height: "16px",
                               flexShrink: 0,

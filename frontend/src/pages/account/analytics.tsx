@@ -187,7 +187,7 @@ function AnalyticsReport({ days }: { days: string }) {
                         <Box
                           h="3px"
                           borderRadius="full"
-                          bg="#ffc72c"
+                          bg="var(--site-accent-bg)"
                           w={`${(row.views / maxViews) * 100}%`}
                         />
                       </Box>

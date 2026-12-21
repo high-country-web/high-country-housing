@@ -157,8 +157,8 @@ export default function PropertyPhotoManager({
             <Button
               type="button"
               mt={4}
-              bg="#ffc72c"
-              color="#111111"
+              bg="var(--site-accent-bg)"
+              color="var(--site-accent-contrast)"
               loading={uploading}
               disabled={processing}
               onClick={() => void upload()}

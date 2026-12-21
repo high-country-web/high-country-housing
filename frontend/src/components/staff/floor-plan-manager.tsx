@@ -349,8 +349,8 @@ export default function FloorPlanManager({
               <Button
                 type="submit"
                 alignSelf="flex-start"
-                bg="#ffc72c"
-                color="#111111"
+                bg="var(--site-accent-bg)"
+                color="var(--site-accent-contrast)"
                 loading={saving}
                 disabled={!plan.name.trim() || deletingId !== null}
               >
