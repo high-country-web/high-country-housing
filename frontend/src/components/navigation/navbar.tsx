@@ -52,7 +52,7 @@ export default function NavBar() {
         borderRadius="lg"
         color={isActive ? "#ffc72c" : "whiteAlpha.800"}
         bg={isActive ? "rgba(255, 199, 44, 0.1)" : "transparent"}
-        fontSize="sm"
+        fontSize="md"
         fontWeight={isActive ? "semibold" : "medium"}
         _hover={{ bg: "whiteAlpha.100", color: "white" }}
         _focusVisible={{ outline: "2px solid #ffc72c", outlineOffset: "2px" }}
@@ -90,7 +90,7 @@ export default function NavBar() {
             style={{ textDecoration: "none" }}
           >
             <Text
-              fontSize={{ base: "lg", lg: "xl" }}
+              fontSize={{ base: "1.15rem", lg: "1.4rem" }}
               fontWeight="bold"
               letterSpacing="-0.03em"
               lineHeight="1.2"
@@ -110,7 +110,73 @@ export default function NavBar() {
           align="center"
           gap={0.5}
         >
-          {navItems.map((item) => navLink(item))}
+          <Menu.Root positioning={{ placement: "bottom-start" }}>
+            <Menu.Trigger asChild>
+              <Button
+                variant="ghost"
+                h="44px"
+                px={3}
+                fontSize="md"
+                fontWeight="medium"
+                color={
+                  navItems
+                    .slice(0, 4)
+                    .some(
+                      (item) =>
+                        pathname === item.href ||
+                        pathname?.startsWith(`${item.href}/`),
+                    )
+                    ? "#ffc72c"
+                    : "white"
+                }
+                _hover={{ bg: "whiteAlpha.100" }}
+                _expanded={{ bg: "whiteAlpha.100" }}
+              >
+                Find housing <FiChevronDown aria-hidden="true" />
+              </Button>
+            </Menu.Trigger>
+            <Portal>
+              <Menu.Positioner>
+                <Menu.Content
+                  minW="240px"
+                  p={2}
+                  borderRadius="xl"
+                  bg="var(--site-surface)"
+                  color="var(--site-fg)"
+                  borderWidth="1px"
+                  borderColor="var(--site-border)"
+                  boxShadow="0 12px 32px rgb(0 0 0 / 20%)"
+                >
+                  {navItems.slice(0, 4).map((item) => {
+                    const isActive =
+                      pathname === item.href ||
+                      pathname?.startsWith(`${item.href}/`);
+                    return (
+                      <Menu.Item
+                        key={item.href}
+                        value={item.href}
+                        asChild
+                        px={4}
+                        py={3}
+                        borderRadius="lg"
+                        fontSize="md"
+                        fontWeight={isActive ? "semibold" : "medium"}
+                        _highlighted={{ bg: "var(--site-control-hover)" }}
+                      >
+                        <NextLink
+                          href={item.href}
+                          aria-current={isActive ? "page" : undefined}
+                        >
+                          {item.label}
+                        </NextLink>
+                      </Menu.Item>
+                    );
+                  })}
+                </Menu.Content>
+              </Menu.Positioner>
+            </Portal>
+          </Menu.Root>
+          {navLink(navItems[4])}
         </Flex>
         <Flex
           align="center"
@@ -165,7 +231,7 @@ export default function NavBar() {
                 <Text
                   as="span"
                   display={{ base: "none", lg: "inline" }}
-                  fontSize="sm"
+                  fontSize="md"
                 >
                   Sign in
                 </Text>
