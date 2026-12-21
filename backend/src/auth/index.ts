@@ -5,21 +5,25 @@ import { db } from "../db/connections.js";
 import { createAuthPolicy } from "./policy.js";
 import { config } from "../config.js";
 import { query } from "../db/query.js";
+import { sendVerificationEmail } from "../email.js";
 import { ensureAuthProfile } from "./ensureProfile.js";
 
-export async function isExternalAccount(userId: string) {
-  const rows = await query(
-    "SELECT user_id FROM external_accounts WHERE user_id = ? AND activated_at IS NOT NULL",
-    [userId],
-  );
-  return rows.length > 0;
-}
-const authPolicy = createAuthPolicy(isExternalAccount);
+const authPolicy = createAuthPolicy();
 
 export const auth = betterAuth({
   appName: "High Country Housing",
 
   ...authPolicy,
+
+  emailVerification: {
+    sendOnSignUp: true,
+    sendOnSignIn: true,
+    expiresIn: 60 * 60,
+    autoSignInAfterVerification: false,
+    sendVerificationEmail: async ({ user, url }) => {
+      await sendVerificationEmail(config.EMAIL, user.email, url);
+    },
+  },
 
   database: db,
 

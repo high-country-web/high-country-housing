@@ -1,3 +1,4 @@
+import { createRentalsRouter } from "./rentals.js";
 import { Router, Request, Response } from "express";
 import { db } from "../db/connections.js";
 import redis from "../db/redis.js";
@@ -52,6 +53,7 @@ router.use(
   "/properties",
   createPropertiesRouter(query, new URL(config.BETTER_AUTH_URL).origin),
 );
+router.use("/rentals", createRentalsRouter({ query }));
 router.use("/agencies", createAgenciesRouter(query));
 router.use("/sitemap", createSitemapRouter(query));
 

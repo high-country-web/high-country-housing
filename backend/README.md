@@ -56,13 +56,15 @@ values must never be committed.
 
 Users can sign in with a verified Google account from any domain or register
 with a username, email address and password. Password sign-in accepts either
-the username or email address. Registration does not verify email ownership.
+the username or email address. Password accounts must verify their email with
+a one-hour link before signing in. Google accounts use Google’s verified email
+status. Configure Cloudflare Email Service as described in
+[deployment instructions](DEPLOYMENT.md#cloudflare-verification-emails).
 Existing installations need migration 018 before enabling username sign-in.
 
 Keep the `verification` table: Better Auth's current database-backed OAuth flow
 stores temporary state/PKCE information there, and the configured `oneTimeToken`
-plugin also uses it. The table name does not mean users must verify their email
-again. See [Better Auth's state storage documentation](https://better-auth.com/docs/reference/options).
+plugin also uses it, alongside the email verification flow. See [Better Auth's state storage documentation](https://better-auth.com/docs/reference/options).
 
 ## Local Google sign-in
 

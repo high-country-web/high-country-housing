@@ -27,6 +27,15 @@ export interface AuthSession {
   session: { id: string; expiresAt: string };
 }
 
+export class AuthRequestError extends Error {
+  constructor(public readonly code?: string) {
+    super("Unable to complete sign-in. Please try again.");
+  }
+}
+
+const verificationCallback = () =>
+  new URL("/auth/login?verified=1", window.location.origin).href;
+
 async function authRequest<T>(path: string, body?: unknown): Promise<T> {
   const response = await fetch(`${API_URL}/auth/${path}`, {
     method: body === undefined ? "GET" : "POST",
@@ -40,7 +49,8 @@ async function authRequest<T>(path: string, body?: unknown): Promise<T> {
         }),
   });
   if (!response.ok) {
-    throw new Error("Unable to complete sign-in. Please try again.");
+    const error = await response.json().catch(() => ({}));
+    throw new AuthRequestError(error.code);
   }
   return response.json() as Promise<T>;
 }
@@ -48,7 +58,11 @@ async function authRequest<T>(path: string, body?: unknown): Promise<T> {
 export const getSession = () => authRequest<AuthSession | null>("get-session");
 export const signOut = () => authRequest("sign-out", {});
 export const signInWithEmail = (email: string, password: string) =>
-  authRequest("sign-in/email", { email, password });
+  authRequest("sign-in/email", {
+    email,
+    password,
+    callbackURL: verificationCallback(),
+  });
 
 export function signInWithGoogle(): string {
   // A browser navigation lets the API set its OAuth state cookie first-party.
@@ -56,8 +70,24 @@ export function signInWithGoogle(): string {
 }
 
 export const signUp = (username: string, email: string, password: string) =>
-  authRequest("sign-up/email", { username, name: username, email, password });
+  authRequest("sign-up/email", {
+    username,
+    name: username,
+    email,
+    password,
+    callbackURL: verificationCallback(),
+  });
 export const signIn = (identifier: string, password: string) =>
   identifier.includes("@")
     ? signInWithEmail(identifier, password)
-    : authRequest("sign-in/username", { username: identifier, password });
+    : authRequest("sign-in/username", {
+        username: identifier,
+        password,
+        callbackURL: verificationCallback(),
+      });
+
+export const resendVerification = (email: string) =>
+  authRequest("send-verification-email", {
+    email,
+    callbackURL: verificationCallback(),
+  });

@@ -22,6 +22,9 @@ const {
   FRONTEND_URL,
   BETTER_AUTH_SECRET,
   BETTER_AUTH_URL,
+  CLOUDFLARE_ACCOUNT_ID,
+  CLOUDFLARE_EMAIL_API_TOKEN,
+  EMAIL_FROM,
 } = process.env;
 
 const requiredVariables = {
@@ -41,6 +44,9 @@ const requiredVariables = {
   FRONTEND_URL,
   BETTER_AUTH_SECRET,
   BETTER_AUTH_URL,
+  CLOUDFLARE_ACCOUNT_ID,
+  CLOUDFLARE_EMAIL_API_TOKEN,
+  EMAIL_FROM,
 };
 
 const missingVariables = Object.entries(requiredVariables)
@@ -77,6 +83,11 @@ if (new URL(env.BETTER_AUTH_URL).pathname !== "/")
   );
 
 export const config = {
+  EMAIL: {
+    accountId: env.CLOUDFLARE_ACCOUNT_ID,
+    apiToken: env.CLOUDFLARE_EMAIL_API_TOKEN,
+    from: env.EMAIL_FROM,
+  },
   MYSQL: {
     HOST: env.MYSQL_HOST,
     PORT: mysqlPort,

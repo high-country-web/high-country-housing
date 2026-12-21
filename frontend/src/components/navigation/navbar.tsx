@@ -22,6 +22,7 @@ export default function NavBar() {
   const [signingOut, setSigningOut] = useState(false);
   const navItems = [
     { label: "Properties", href: "/properties" },
+    { label: "Available now", href: "/rentals" },
     { label: "Agencies", href: "/agencies" },
     { label: "Map", href: "/map" },
     { label: "Submit", href: "/submit" },

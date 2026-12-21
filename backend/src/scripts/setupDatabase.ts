@@ -83,6 +83,7 @@ const schemaFiles = [
   "reviews.sql",
   "favorites.sql",
   "submissions.sql",
+  "rentals.sql",
 ];
 
 function parseVersion(version: string) {

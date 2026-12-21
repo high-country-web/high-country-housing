@@ -79,3 +79,66 @@ docker compose -f compose.production.yml up -d --wait --wait-timeout 120
 
 Compose binds the API to host loopback on port `3001` by default. Set
 `BACKEND_HOST_PORT` to change the port used by your reverse proxy.
+
+## Cloudflare verification emails
+
+Before deploying this version, set these backend secrets in Coolify:
+
+- `CLOUDFLARE_ACCOUNT_ID`: the account containing your sending domain.
+- `CLOUDFLARE_EMAIL_API_TOKEN`: an API token with **Email Sending: Edit** permission for that account.
+- `EMAIL_FROM`: your onboarded sending address, for example `noreply@hchousing.com`.
+
+In Cloudflare, open **Compute → Email Service → Email Sending** and onboard
+`hchousing.com` (or your chosen sending subdomain). Confirm that the requested
+DNS records are active. Sending to arbitrary users requires Workers Paid;
+Workers Free limits sending to verified destination addresses. See the
+[Cloudflare setup guide](https://developers.cloudflare.com/email-service/get-started/send-emails/).
+The backend uses the REST API, so it does not need a separate email Worker.
+Keep the API token in backend environment variables only.
+
+Password accounts (including existing username and external accounts) must verify
+their email before signing in. Google accounts continue using Google's verified
+email status. Registration sends a one-hour verification link. Verification
+returns to the sign-in page; it does not automatically sign the user in. The
+sign-in page also provides a resend form for expired links and existing accounts.
+Existing unverified sessions lose access until verification. No auth database
+migration is needed.
+
+After deploying, test with a real inbox: register a password account, confirm
+sign-in is blocked before verification, open the email link, then sign in.
+Also test resend, an expired link, and Google sign-in. Check Cloudflare's Email
+Sending activity if messages do not arrive. Local tests mock delivery and do
+not establish live deliverability.
+
+## Rentals available now
+
+Before deploying the rental routes, run `bun run db:rentals` from the backend
+with the target database environment configured, or apply
+`src/db/migrations/019_rental_listings.sql` once. The migration script preserves
+an existing rental table; `db:setup` includes the table for fresh databases.
+
+For an internal Coolify database, run the migration inside the backend container;
+no public database port or local connection is needed. Build and deploy the updated
+backend image first (it includes this migration script and SQL file), then open
+the backend application's **Terminal** in Coolify, select its running container
+in **Shell** mode, and run:
+
+```sh
+cd /app
+bun run db:rentals
+```
+
+The script uses the container's existing `MYSQL_*` environment variables. Success
+prints `Rental listings storage is ready.` Run this before deploying the frontend
+that exposes the rentals feature. It creates the new table without changing
+existing property or user records. Re-running it skips an existing rental table.
+See [Coolify's terminal guide](https://coolify.io/docs/core/infrastructure/servers/web-terminal).
+
+Staff manage openings at `/staff/rentals`. Link to an existing catalog property
+or leave the property empty for a standalone rental. Each opening includes rent
+and its basis, bedrooms/bathrooms, a move-in date, posting expiry, and a contact
+website. Draft, future, expired, and rented openings stay off `/rentals`; linked
+properties must also be published. Date boundaries use the database's current
+date. Openings default to draft and the form suggests a 30-day posting period.
+Mark a filled opening rented or edit and renew its expiry after reconfirming it.
+Property managers and public submissions are not enabled for this first version.

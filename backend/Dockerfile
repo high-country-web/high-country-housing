@@ -21,6 +21,8 @@ WORKDIR /app
 COPY --from=production-dependencies /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY package.json ./
+COPY src/scripts/migrateRentals.mjs ./src/scripts/migrateRentals.mjs
+COPY src/db/migrations/019_rental_listings.sql ./src/db/migrations/019_rental_listings.sql
 USER bun
 RUN bun -e "require('argon2')"
 EXPOSE 3000

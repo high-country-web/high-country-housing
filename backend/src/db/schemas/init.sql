@@ -23,3 +23,5 @@ SOURCE src / db / schemas / reviews.sql;
 SOURCE src / db / schemas / favorites.sql;
 
 SOURCE src / db / schemas / submissions.sql;
+
+SOURCE src / db / schemas / rentals.sql;

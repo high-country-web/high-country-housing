@@ -7,6 +7,7 @@
   "type": "module",
   "main": "dist/index.js",
   "scripts": {
+    "test": "bun test",
     "db:legal": "bun src/scripts/migrateLegal.mjs",
     "db:onboarding": "bun src/scripts/migrateOnboarding.mjs",
     "db:agency-access": "bun src/scripts/migrateAgencyAccess.mjs",
@@ -20,6 +21,7 @@
     "format": "prettier --write \"**/*.{json,ts,sql}\"",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "db:rentals": "bun src/scripts/migrateRentals.mjs",
     "db:parking": "bun src/scripts/migrateParking.mjs",
     "db:property-corrections": "bun src/scripts/migratePropertyCorrections.mjs"
   },

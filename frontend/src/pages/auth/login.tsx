@@ -1,6 +1,12 @@
 import SEO from "@/components/seo";
 import { useAuth } from "@/components/ui/auth-provider";
-import { signIn, signInWithGoogle, signUp } from "@/utils/api/auth";
+import {
+  AuthRequestError,
+  resendVerification,
+  signIn,
+  signInWithGoogle,
+  signUp,
+} from "@/utils/api/auth";
 import {
   Box,
   Button,
@@ -25,6 +31,9 @@ export default function AuthLogin() {
   const { session, loading } = useAuth();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [verificationEmail, setVerificationEmail] = useState("");
+  const [showResend, setShowResend] = useState(false);
   const [register, setRegister] = useState(false);
   const handleGoogleLogin = async () => {
     setError("");
@@ -178,15 +187,38 @@ export default function AuthLogin() {
                       setPending(true);
                       setError("");
                       try {
-                        if (register)
+                        if (register) {
                           await signUp(
                             identifier,
                             String(data.get("email")).trim(),
                             password,
                           );
-                        else await signIn(identifier, password);
+                          setVerificationEmail(
+                            String(data.get("email")).trim(),
+                          );
+                          setShowResend(true);
+                          setRegister(false);
+                          setNotice(
+                            "Check your inbox for a verification link before signing in. The link expires in one hour. If you already have an account, sign in or request a new link below.",
+                          );
+                          setPending(false);
+                          return;
+                        } else await signIn(identifier, password);
                         window.location.assign("/account");
-                      } catch {
+                      } catch (error) {
+                        if (
+                          error instanceof AuthRequestError &&
+                          error.code === "EMAIL_NOT_VERIFIED"
+                        ) {
+                          setShowResend(true);
+                          if (identifier.includes("@"))
+                            setVerificationEmail(identifier);
+                          setNotice(
+                            "Verify your email before signing in. Check your inbox and spam folder, or request a new link below.",
+                          );
+                          setPending(false);
+                          return;
+                        }
                         setError(
                           register
                             ? "Could not create your account. Try another username or sign in if already registered."
@@ -263,10 +295,71 @@ export default function AuthLogin() {
                   </Button>
                 </Stack>
               )}
+              {(notice ||
+                (router.query.verified === "1" && !router.query.error)) && (
+                <Text role="status">
+                  {notice || "Email verified. You can now sign in."}
+                </Text>
+              )}
+              {!session && (
+                <Stack gap={3}>
+                  <Button
+                    variant="plain"
+                    onClick={() => setShowResend(!showResend)}
+                  >
+                    Need a verification email?
+                  </Button>
+                  {showResend && (
+                    <form
+                      onSubmit={async (event) => {
+                        event.preventDefault();
+                        setPending(true);
+                        setError("");
+                        try {
+                          await resendVerification(verificationEmail.trim());
+                          setNotice(
+                            "If this address needs verification, a new link has been sent. Check your inbox and spam folder.",
+                          );
+                        } catch {
+                          setError(
+                            "Could not request a verification email. Please wait a minute and try again.",
+                          );
+                        } finally {
+                          setPending(false);
+                        }
+                      }}
+                    >
+                      <Stack gap={3}>
+                        <Field.Root required>
+                          <Field.Label>Email to verify</Field.Label>
+                          <Input
+                            type="email"
+                            autoComplete="email"
+                            required
+                            value={verificationEmail}
+                            onChange={(event) =>
+                              setVerificationEmail(event.target.value)
+                            }
+                          />
+                        </Field.Root>
+                        <Button
+                          type="submit"
+                          loading={pending}
+                          disabled={pending}
+                        >
+                          Resend verification email
+                        </Button>
+                      </Stack>
+                    </form>
+                  )}
+                </Stack>
+              )}
               {(error || router.query.error) && (
                 <Text role="alert" color="fg.error">
                   {error ||
-                    "Google sign-in was unsuccessful. Please try again."}
+                    (router.query.error === "google"
+                      ? "Google sign-in was unsuccessful. Please try again."
+                      : "This verification link is invalid or expired. Request a new email below.")}
                 </Text>
               )}
 

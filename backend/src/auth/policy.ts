@@ -5,12 +5,11 @@ import {
   getSessionFromCtx,
 } from "better-auth/api";
 
-export function createAuthPolicy(
-  isExternalAccount: (userId: string) => Promise<boolean>,
-) {
+export function createAuthPolicy() {
   return {
     emailAndPassword: {
       enabled: true,
+      requireEmailVerification: true,
 
       minPasswordLength: 12,
       maxPasswordLength: 128,
@@ -67,6 +66,9 @@ export function createAuthPolicy(
       enabled: true,
       storage: "database",
       modelName: "auth_rate_limits",
+      customRules: {
+        "/send-verification-email": { window: 60, max: 2 },
+      },
     },
 
     advanced: {
@@ -90,9 +92,7 @@ export function createAuthPolicy(
 
             if (
               (user as { status?: string } | null)?.status !== "active" ||
-              (!user?.emailVerified &&
-                !(user as { username?: string } | null)?.username &&
-                !(await isExternalAccount(session.userId)))
+              !user?.emailVerified
             ) {
               throw new APIError("FORBIDDEN", {
                 message: "This account is unavailable.",
@@ -116,7 +116,21 @@ export function createAuthPolicy(
           throw new APIError("BAD_REQUEST", {
             message: "A username is required.",
           });
-        if (ctx.path !== "/sign-out") {
+        // Let existing unverified accounts recover even if an old session cookie remains.
+        const publicPaths = [
+          "/sign-out",
+          "/sign-up/email",
+          "/sign-in/email",
+          "/sign-in/username",
+          "/sign-in/social",
+          "/callback/google",
+          "/send-verification-email",
+          "/verify-email",
+        ];
+        if (
+          !publicPaths.includes(ctx.path) &&
+          !ctx.path.startsWith("/callback/")
+        ) {
           const session = await getSessionFromCtx(ctx);
 
           if (session) {
@@ -126,9 +140,7 @@ export function createAuthPolicy(
 
             if (
               (user as { status?: string } | null)?.status !== "active" ||
-              (!user?.emailVerified &&
-                !(user as { username?: string } | null)?.username &&
-                !(await isExternalAccount(session.user.id)))
+              !user?.emailVerified
             ) {
               throw new APIError("FORBIDDEN", {
                 message: "This account is unavailable.",
@@ -141,4 +153,4 @@ export function createAuthPolicy(
   } satisfies BetterAuthOptions;
 }
 
-export const authPolicy = createAuthPolicy(async () => false);
+export const authPolicy = createAuthPolicy();

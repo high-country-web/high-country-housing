@@ -61,6 +61,17 @@ export default function StaffHome() {
   }, [profile?.role, revision]);
   const cards = [
     {
+      href: "/staff/rentals",
+      title: "Rental openings",
+      icon: FiHome,
+      description:
+        "Post current openings at existing properties or standalone rentals, update availability, and retire rented listings.",
+      count: undefined,
+      label: "",
+      pending: false,
+      detail: "",
+    },
+    {
       href: "/account/analytics",
       title: "Listing analytics",
       icon: FiBarChart2,

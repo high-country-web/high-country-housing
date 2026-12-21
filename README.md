@@ -45,8 +45,10 @@ Create external accounts at `/staff/users/new`, privately share the returned
 24-hour, single-use password setup link, and assign access from the user editor.
 Account owners choose their own passwords. Staff can issue replacement links for
 password resets. Anyone can register with a username, email and password or
-sign in with a verified Google account from any domain. Suspensions and credential
-resets revoke active sessions. Account email addresses remain read-only.
+sign in with a verified Google account from any domain. Password accounts must
+verify their email before signing in; verification emails use Cloudflare Email
+Service. See [email setup](backend/DEPLOYMENT.md#cloudflare-verification-emails).
+Suspensions and credential resets revoke active sessions. Account email addresses remain read-only.
 
 Agency grants apply dynamically to properties whose current `agency_id` matches
 the grant. Removing an agency grant or reassigning a property's agency removes
@@ -144,3 +146,11 @@ migration adds optional prices and notes; existing parking types remain intact.
 Map settings are saved on the current device and browser, including an empty bus
 route selection. Clear selects no routes; turning the bus layer off retains the
 selected routes for next time.
+
+## Rentals available now
+
+`/rentals` shows current openings with rent, bedroom/bathroom counts, and a
+contact website. Staff can manage them at `/staff/rentals`, either linked to
+an existing catalog property or as a standalone rental. Draft, future, rented,
+and expired listings stay off the public page. Run `bun run db:rentals` from
+`backend/` before deploying. See [rental setup](backend/DEPLOYMENT.md#rentals-available-now).

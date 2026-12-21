@@ -114,7 +114,7 @@ async function startServer() {
           headers as Parameters<typeof fromNodeHeaders>[0],
         ),
       });
-      if (!session) return undefined;
+      if (!session || !session.user.emailVerified) return undefined;
       const users = await query<{ status: string }>(
         "SELECT status FROM users WHERE id = ?",
         [session.user.id],

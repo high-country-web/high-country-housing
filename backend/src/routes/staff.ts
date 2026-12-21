@@ -1,3 +1,4 @@
+import { createStaffRentalsRouter } from "./rentals.js";
 import { parkingInput } from "./parking.js";
 import { Router } from "express";
 import { randomUUID } from "node:crypto";
@@ -147,6 +148,7 @@ export function createStaffRouter(deps: AccountDependencies) {
       .status(403)
       .json({ message: "Staff or assigned listing access required." });
   });
+  router.use("/rentals", createStaffRentalsRouter(deps));
   router.get("/audit", async (_req, res) => {
     res.setHeader("Cache-Control", "no-store");
     res.json(await loadSetupAudit(deps));
