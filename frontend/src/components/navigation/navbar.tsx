@@ -18,6 +18,7 @@ import { useState } from "react";
 import {
   FiChevronDown,
   FiLogOut,
+  FiMap,
   FiMenu,
   FiSearch,
   FiShield,
@@ -31,14 +32,17 @@ export default function NavBar() {
   const { profile } = useAccount();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
-  const navItems = [
+  const housingItems = [
     { label: "Properties", href: "/properties" },
     { label: "Available now", href: "/rentals" },
     { label: "Agencies", href: "/agencies" },
-    { label: "Map", href: "/map" },
+  ];
+  const mainItems = [
+    { label: "Interactive map", href: "/map" },
     { label: "Submit", href: "/submit" },
   ];
-  const navLink = (item: (typeof navItems)[number], mobile = false) => {
+  const navLink = (item: (typeof mainItems)[number], mobile = false) => {
+    const isMap = item.href === "/map";
     const isActive =
       pathname === item.href || pathname?.startsWith(`${item.href}/`);
     return (
@@ -50,11 +54,27 @@ export default function NavBar() {
         h="44px"
         px={3}
         borderRadius="lg"
-        color={isActive ? "var(--site-brand-accent)" : "whiteAlpha.800"}
-        bg={isActive ? "rgba(168, 197, 173, 0.12)" : "transparent"}
+        color={
+          isMap
+            ? "var(--site-chrome)"
+            : isActive
+              ? "var(--site-brand-accent)"
+              : "whiteAlpha.800"
+        }
+        bg={
+          isMap
+            ? "var(--site-brand-accent)"
+            : isActive
+              ? "var(--site-brand-soft)"
+              : "transparent"
+        }
         fontSize="md"
         fontWeight={isActive ? "semibold" : "medium"}
-        _hover={{ bg: "whiteAlpha.100", color: "white" }}
+        _hover={
+          isMap
+            ? { filter: "brightness(1.08)" }
+            : { bg: "whiteAlpha.100", color: "white" }
+        }
         _focusVisible={{
           outline: "2px solid var(--site-brand-accent)",
           outlineOffset: "2px",
@@ -65,6 +85,7 @@ export default function NavBar() {
           aria-current={isActive ? "page" : undefined}
           onClick={() => setMobileOpen(false)}
         >
+          {isMap && <FiMap aria-hidden="true" />}
           {item.label}
         </NextLink>
       </Button>
@@ -122,13 +143,11 @@ export default function NavBar() {
                 fontSize="md"
                 fontWeight="medium"
                 color={
-                  navItems
-                    .slice(0, 4)
-                    .some(
-                      (item) =>
-                        pathname === item.href ||
-                        pathname?.startsWith(`${item.href}/`),
-                    )
+                  housingItems.some(
+                    (item) =>
+                      pathname === item.href ||
+                      pathname?.startsWith(`${item.href}/`),
+                  )
                     ? "var(--site-brand-accent)"
                     : "white"
                 }
@@ -150,7 +169,7 @@ export default function NavBar() {
                   borderColor="var(--site-border)"
                   boxShadow="0 12px 32px rgb(0 0 0 / 20%)"
                 >
-                  {navItems.slice(0, 4).map((item) => {
+                  {housingItems.map((item) => {
                     const isActive =
                       pathname === item.href ||
                       pathname?.startsWith(`${item.href}/`);
@@ -179,7 +198,7 @@ export default function NavBar() {
               </Menu.Positioner>
             </Portal>
           </Menu.Root>
-          {navLink(navItems[4])}
+          {mainItems.map((item) => navLink(item))}
         </Flex>
         <Flex
           align="center"
@@ -412,7 +431,9 @@ export default function NavBar() {
           direction="column"
           gap={1}
         >
-          {navItems.map((item) => navLink(item, true))}
+          {mainItems.slice(0, 1).map((item) => navLink(item, true))}
+          {housingItems.map((item) => navLink(item, true))}
+          {mainItems.slice(1).map((item) => navLink(item, true))}
         </Flex>
         <Flex
           align="center"
