@@ -38,7 +38,7 @@ export default function NavBar() {
     { label: "Agencies", href: "/agencies" },
   ];
   const mainItems = [
-    { label: "Interactive map", href: "/map" },
+    { label: "Map", href: "/map" },
     { label: "Submit", href: "/submit" },
   ];
   const navLink = (item: (typeof mainItems)[number], mobile = false) => {
@@ -54,27 +54,11 @@ export default function NavBar() {
         h="44px"
         px={3}
         borderRadius="lg"
-        color={
-          isMap
-            ? "var(--site-chrome)"
-            : isActive
-              ? "var(--site-brand-accent)"
-              : "whiteAlpha.800"
-        }
-        bg={
-          isMap
-            ? "var(--site-brand-accent)"
-            : isActive
-              ? "var(--site-brand-soft)"
-              : "transparent"
-        }
+        color={isActive ? "var(--site-brand-accent)" : "whiteAlpha.800"}
+        bg={isActive ? "var(--site-brand-soft)" : "transparent"}
         fontSize="md"
         fontWeight={isActive ? "semibold" : "medium"}
-        _hover={
-          isMap
-            ? { filter: "brightness(1.08)" }
-            : { bg: "whiteAlpha.100", color: "white" }
-        }
+        _hover={{ bg: "whiteAlpha.100", color: "white" }}
         _focusVisible={{
           outline: "2px solid var(--site-brand-accent)",
           outlineOffset: "2px",
@@ -82,10 +66,11 @@ export default function NavBar() {
       >
         <NextLink
           href={item.href}
+          aria-label={isMap ? "Interactive map" : undefined}
           aria-current={isActive ? "page" : undefined}
           onClick={() => setMobileOpen(false)}
         >
-          {isMap && <FiMap aria-hidden="true" />}
+          {isMap && <FiMap size={18} aria-hidden="true" />}
           {item.label}
         </NextLink>
       </Button>

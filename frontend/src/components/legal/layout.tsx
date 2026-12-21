@@ -1,4 +1,5 @@
 import SEO from "@/components/seo";
+import { CONTACT_EMAIL } from "@/utils/site-contact";
 import { Box, Container, Flex, Heading, Text } from "@chakra-ui/react";
 import NextLink from "next/link";
 import type { ReactNode } from "react";
@@ -92,10 +93,10 @@ export function LegalContact() {
       For questions, privacy requests, account deletion, or reports about
       content, email{" "}
       <a
-        href="mailto:example@example.com"
+        href={`mailto:${CONTACT_EMAIL}`}
         style={{ textDecoration: "underline", color: "var(--site-accent-fg)" }}
       >
-        example@example.com
+        {CONTACT_EMAIL}
       </a>
       . Please describe your request and the account or content involved; do not
       send passwords or other sensitive information.
